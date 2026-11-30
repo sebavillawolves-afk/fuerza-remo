@@ -19,7 +19,7 @@
   /* Ficha de entrenamiento: neutros fríos verdosos, naranja de señal para fuerza, azul agua para remo */
   --bg:#eef1f0; --surface:#ffffff; --ink:#15201d; --muted:#5a6864; --line:#d3dbd8; --soft:#e6ebe9;
   --accent:#d94a0b; --accent-ink:#ffffff; --row:#1b6a86; --ok:#23794b; --warn:#9a6508; --bad:#b3261e;
-  --fig:#15201d; --fig2:#a3b0ac; --prop:#cbd4d1; --skin:#d39a74; --skin2:#b58565; --shorts:#4f6f86; --shorts2:#8ea2b0; --hair:#3a2a20;
+  --fig:#15201d; --fig2:#a3b0ac; --prop:#cbd4d1; --body1:#55635f; --body2:#b3beba; --iron:#1c2422; --hl:#d94a0b; --rack:#8f9b97;
   --m1:#d94a0b; --m2:#1b6a86; --m3:#23794b; --m4:#8a3fa0; --m5:#b0306a; --m6:#5a6b00; --m7:#3b55c4;
   padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);
   --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Barlow","Segoe UI",system-ui,sans-serif;
@@ -27,11 +27,11 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f1514; --surface:#18201e; --ink:#e7eeeb; --muted:#93a29d; --line:#2a3532; --soft:#202a27;
   --accent:#ff7a3d; --accent-ink:#1b0c03; --row:#62b9d4; --ok:#5ec98f; --warn:#e2b257; --bad:#f2a19b;
-  --fig:#e7eeeb; --fig2:#56635f; --prop:#35423e; --skin:#dba682; --skin2:#9c7358; --shorts:#6f9bb8; --shorts2:#46606f; --hair:#7a5740; --m1:#ff7a3d; --m2:#62b9d4; --m3:#5ec98f; --m4:#c58be0; --m5:#f07fb0; --m6:#c2cf5a; --m7:#8fa2ff; color-scheme:dark;}}
+  --fig:#e7eeeb; --fig2:#56635f; --prop:#35423e; --body1:#a3b3ae; --body2:#4c5955; --iron:#dfe7e4; --hl:#ff7a3d; --rack:#6d7a76; --m1:#ff7a3d; --m2:#62b9d4; --m3:#5ec98f; --m4:#c58be0; --m5:#f07fb0; --m6:#c2cf5a; --m7:#8fa2ff; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#0f1514; --surface:#18201e; --ink:#e7eeeb; --muted:#93a29d; --line:#2a3532; --soft:#202a27;
   --accent:#ff7a3d; --accent-ink:#1b0c03; --row:#62b9d4; --ok:#5ec98f; --warn:#e2b257; --bad:#f2a19b;
-  --fig:#e7eeeb; --fig2:#56635f; --prop:#35423e; --skin:#dba682; --skin2:#9c7358; --shorts:#6f9bb8; --shorts2:#46606f; --hair:#7a5740; --m1:#ff7a3d; --m2:#62b9d4; --m3:#5ec98f; --m4:#c58be0; --m5:#f07fb0; --m6:#c2cf5a; --m7:#8fa2ff; color-scheme:dark;}
+  --fig:#e7eeeb; --fig2:#56635f; --prop:#35423e; --body1:#a3b3ae; --body2:#4c5955; --iron:#dfe7e4; --hl:#ff7a3d; --rack:#6d7a76; --m1:#ff7a3d; --m2:#62b9d4; --m3:#5ec98f; --m4:#c58be0; --m5:#f07fb0; --m6:#c2cf5a; --m7:#8fa2ff; color-scheme:dark;}
 *{box-sizing:border-box}
 html,body{margin:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 52px)}
@@ -83,6 +83,7 @@ main{display:flex;flex-direction:column;gap:18px;padding-top:20px}
 .day .dn{font-size:13px;color:var(--muted)} .day .dt{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.1;text-align:center}
 .day .st{font-size:12px;color:var(--muted)} .day.done .st{color:var(--ok);font-weight:600}
 .day.sel{outline:2px solid var(--ink);outline-offset:1px} .day.today .dn{color:var(--ink);font-weight:600}
+.grp{margin:14px 2px 2px;font-size:13px;color:var(--muted)}.grp b{font-family:var(--display);font-size:16px;color:var(--ink);letter-spacing:.02em;text-transform:uppercase}
 /* ejercicio */
 .ex{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .ex.complete{border-left:4px solid var(--ok)}
@@ -97,12 +98,10 @@ main{display:flex;flex-direction:column;gap:18px;padding-top:20px}
 @media (max-width:620px){.ex-b{grid-template-columns:1fr}}
 .figbox{background:var(--soft);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:6px}
 svg.anim{display:block;width:100%;height:auto}
-.fg,.fg2{fill:none;stroke:var(--fig);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.fg2{stroke:var(--fig2)} .hd{fill:var(--fig)}
-.ln{fill:none;stroke-linecap:round} .sk{stroke:var(--skin)} .sk2{stroke:var(--skin2)} .sh{stroke:var(--fig)} .sh2{stroke:var(--fig2)} .st{stroke:var(--shorts)} .st2{stroke:var(--shorts2)} .so{stroke:var(--fig)} .so2{stroke:var(--fig2)} .halo{stroke:var(--soft)}
-.tor{fill:var(--fig);stroke:var(--fig);stroke-width:5;stroke-linejoin:round} .fsk{fill:var(--skin)} .fsk2{fill:var(--skin2)} .fst{fill:var(--shorts)} .hair{fill:var(--hair)} .gr{stroke:var(--fig2);stroke-width:1.5}
+.b1{fill:var(--body1);stroke:var(--soft);stroke-width:.8;stroke-linejoin:round}.b2{fill:var(--body2);stroke:var(--soft);stroke-width:.8;stroke-linejoin:round}.hl{fill:var(--hl)}.hl2{fill:var(--hl);opacity:.45}.iron{fill:var(--iron)}.hub{fill:var(--soft)}.rack{fill:var(--rack)}span.key{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--hl);vertical-align:-1px;margin-right:4px}
+  .gr{stroke:var(--fig2);stroke-width:1.5}
 .prop{fill:var(--prop)} .propl{stroke:var(--prop);stroke-width:6;stroke-linecap:round}
-.db{fill:var(--accent)} .band{stroke:var(--row);stroke-width:2.2} .whl{fill:none;stroke:var(--accent);stroke-width:3}
+  .whl{fill:none;stroke:var(--iron);stroke-width:3}
 .nt{font:8px var(--body);fill:var(--muted)}
 .vid{font-size:14px;text-align:center;padding:4px}
 .cues{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
@@ -177,53 +176,51 @@ footer{margin-top:24px;font-size:13px;color:var(--muted)}
 <footer><p id="sync">Guardando en este navegador.</p><p>Si un ejercicio provoca dolor articular o agudo, detente y consulta a un médico o kinesiólogo.</p></footer></div>
 <div id="timer" role="timer" aria-live="off"><div class="bar" id="tbar"></div><div class="wrap"><div class="tm" id="ttm">0:00</div><div class="lb" id="tlb">Descanso</div><button type="button" data-act="t-add">+15 s</button><button type="button" data-act="t-stop">Saltar</button></div></div>
 <script>
-/* Motor de figuras animadas: cinemática inversa de dos segmentos, poses clave interpoladas */
-const GY=135;
+
+/* Motor de siluetas: cinemática inversa de dos segmentos, poses clave interpoladas y cuerpo con volumen */
+const GY=135,PR=10;
+// h cadera · t ángulo del tronco · hd manos · ft tobillos · al escala de brazos (escorzo) · db carga en las manos
 const ANIMS={
-squat:{k:[{h:[100,81],t:-88,hd:[[104,83]],ft:[[102,133]]},{h:[84,106],t:-62,hd:[[136,70]]}]},
+dbSquat:{db:'both',k:[{h:[100,81],t:-88,hd:[[100,83]],ft:[[102,133]]},{h:[84,106],t:-62,hd:[[101,111]]}]},
 goblet:{db:'goblet',k:[{h:[100,81],t:-88,hd:[[112,60]],ft:[[102,133]]},{h:[84,106],t:-68,hd:[[108,88]]}]},
-lunge:{k:[{h:[106,81],t:-90,hd:[[109,84]],ft:[[112,133],[104,133]]},{h:[98,101],t:-86,hd:[[101,104]],ft:[[112,133],[68,131]]}]},
-bulg:{props:[['bench',40,106,38]],k:[{h:[104,82],t:-88,hd:[[107,85]],ft:[[118,133],[70,104]]},{h:[100,102],t:-80,hd:[[104,105]]}]},
+lunge:{db:'both',k:[{h:[106,81],t:-90,hd:[[108,83]],ft:[[112,133],[104,133]]},{h:[98,101],t:-86,hd:[[100,103]],ft:[[112,133],[68,131]]}]},
+bulg:{db:'both',props:[['bench',40,106,38]],k:[{h:[104,82],t:-88,hd:[[106,84]],ft:[[118,133],[70,104]]},{h:[100,102],t:-80,hd:[[103,104]]}]},
 sumo:{front:1,db:'goblet',k:[{h:[100,83],t:-90,hd:[[96,62],[104,62]],ft:[[76,133],[124,133]]},{h:[100,106],hd:[[96,86],[104,86]]}]},
-bridge:{k:[{h:[86,127],t:180,hd:[[88,131]],ft:[[122,133]]},{h:[90,105],t:152,hd:[[93,131]]}]},
 bridgeDb:{db:'both',k:[{h:[86,127],t:180,hd:[[86,119]],ft:[[122,133]]},{h:[90,105],t:152,hd:[[90,97]]}]},
-bridge1:{k:[{h:[86,127],t:180,hd:[[88,131]],ft:[[122,133],[126,112]]},{h:[90,105],t:152,hd:[[93,131]],ft:[[122,133],[134,84]]}]},
+bridge1Db:{db:'both',k:[{h:[86,127],t:180,hd:[[86,119]],ft:[[122,133],[126,112]]},{h:[90,105],t:152,hd:[[90,97]],ft:[[122,133],[134,84]]}]},
 thrust:{db:'both',props:[['bench',26,106,36]],k:[{h:[84,125],t:-143,hd:[[84,117]],ft:[[118,133]]},{h:[90,104],t:-180,hd:[[90,96]]}]},
-rdl:{db:'both',k:[{h:[100,81],t:-90,hd:[[104,84]],ft:[[100,133]]},{h:[90,84],t:-15,hd:[[122,112]]}]},
-gm:{band:'neck',k:[{h:[100,81],t:-90,hd:[[110,50]],ft:[[100,133]]},{h:[90,84],t:-15,hd:[[130,84]]}]},
-pushup:{foot:[-3,4],k:[{h:[89.7,110],t:-23,hd:[[124,134]],ft:[[40,131]]},{h:[93.5,123.5],t:-8}]},
-pushupFeet:{foot:[-3,4],props:[['box',22,109,34,26]],k:[{h:[93.7,99.6],t:-6,hd:[[131,134]],ft:[[40,105]]},{h:[93.3,113.4],t:9}]},
+rdl:{db:'both',k:[{h:[100,81],t:-90,hd:[[102,83]],ft:[[100,133]]},{h:[90,84],t:-15,hd:[[121,111]]}]},
+dl:{db:'bar',k:[{h:[74,102],t:-24,hd:[[104,125]],ft:[[100,133]]},{h:[88,92],t:-55,hd:[[104,100]]},{h:[98,81],t:-90,hd:[[100,82.5]]}]},
 floorpress:{db:'both',k:[{h:[92,127],t:180,hd:[[58,90]],ft:[[126,133]]},{hd:[[61,112]]}]},
 benchpress:{db:'both',props:[['bench',40,108,72]],k:[{h:[98,104],t:180,hd:[[64,67]],ft:[[124,133]]},{hd:[[67,91]]}]},
 incline:{db:'both',props:[['incline',108,119,62,93],['bench',100,119,26]],k:[{h:[100,112],t:-150,hd:[[67,57]],ft:[[128,133]]},{hd:[[72,80]]}]},
-fly:{front:1,tl:0,nolegs:1,db:'front',eb:[-1,1],note:'Vista desde la cabeza',k:[{h:[100,122],t:-90,hd:[[97,86],[103,86]]},{hd:[[64,96],[136,96]]},{hd:[[54,114],[146,114]]}]},
-flyBench:{front:1,tl:0,nolegs:1,db:'front',eb:[-1,1],note:'Vista desde la cabeza',props:[['box',72,110,56,7],['box',80,117,5,18],['box',115,117,5,18]],k:[{h:[100,104],t:-90,hd:[[97,68],[103,68]]},{hd:[[64,78],[136,78]]},{hd:[[54,97],[146,97]]}]},
-bandRow:{band:'foot',foot:[2,-9],k:[{h:[70,128],t:-84,hd:[[108,104]],ft:[[122,130]]},{t:-94,hd:[[80,108]]}]},
-row1:{db:'one',props:[['bench',100,106,48]],k:[{h:[84,88],t:-12,hd:[[116,117],[124,104]],ft:[[92,133],[70,133]]},{hd:[[100,90],[124,104]]}]},
+fly:{front:1,noGround:1,db:'front',eb:[-1,1],note:'Vista desde arriba',k:[{h:[100,86],t:-90,al:.32,hd:[[91,53],[109,53]],ft:[[91,138],[109,138]]},{al:.78,hd:[[66,59],[134,59]]},{al:1,hd:[[55,66],[145,66]]}]},
+flyBench:{front:1,noGround:1,db:'front',eb:[-1,1],note:'Vista desde arriba',props:[['box',85,26,30,76]],k:[{h:[100,86],t:-90,al:.32,hd:[[91,53],[109,53]],ft:[[91,138],[109,138]]},{al:.78,hd:[[66,59],[134,59]]},{al:1,hd:[[55,66],[145,66]]}]},
+row1:{db:'one',props:[['box',104,106,30,29]],k:[{h:[84,88],t:-12,hd:[[116,117],[124,104]],ft:[[92,133],[70,133]]},{hd:[[100,90],[124,104]]}]},
+row1b:{db:'one',props:[['bench',100,106,48]],k:[{h:[84,88],t:-12,hd:[[116,117],[124,104]],ft:[[92,133],[70,133]]},{hd:[[100,90],[124,104]]}]},
 bent:{db:'both',k:[{h:[88,84],t:-25,hd:[[120,106]],ft:[[98,133]]},{hd:[[104,84]]}]},
+rearFly:{front:1,tl:22,hdo:10,db:'front',eb:[-1,1],note:'Vista de frente, tronco inclinado',k:[{h:[100,80],t:-90,hd:[[94,94],[106,94]],ft:[[93,133],[107,133]]},{hd:[[70,84],[130,84]]},{hd:[[61,68],[139,68]]}]},
 pullover:{db:'one',k:[{h:[100,127],t:180,hd:[[66,90]],ft:[[134,133]]},{hd:[[42,96]]},{hd:[[30,117]]}]},
 pulloverBench:{db:'one',props:[['bench',50,108,68]],k:[{h:[104,104],t:180,hd:[[70,67]],ft:[[130,133]]},{hd:[[46,74]]},{hd:[[33,98]]}]},
 press:{db:'both',k:[{h:[100,81],t:-90,hd:[[110,48]],ft:[[100,133]]},{hd:[[103,8]]}]},
 pressSeated:{db:'both',props:[['bench',70,104,54]],k:[{h:[96,100],t:-90,hd:[[106,67]],ft:[[124,133]]},{hd:[[99,27]]}]},
-lat:{front:1,db:"front",k:[{h:[100,80],t:-90,hd:[[84,85],[116,85]],ft:[[92,133],[108,133]]},{hd:[[61,74],[139,74]]},{hd:[[51,50],[149,50]]}]},
-pullapart:{front:1,band:"hands",k:[{h:[100,80],t:-90,hd:[[96,54],[104,54]],ft:[[92,133],[108,133]]},{hd:[[54,50],[146,50]]}]},
-curl:{db:'both',k:[{h:[100,81],t:-90,hd:[[104,83]],ft:[[100,133]]},{hd:[[119,65]]},{hd:[[107,47]]}]},
+lat:{front:1,db:'front',k:[{h:[100,80],t:-90,hd:[[84,85],[116,85]],ft:[[92,133],[108,133]]},{hd:[[61,74],[139,74]]},{hd:[[51,50],[149,50]]}]},
+curl:{db:'both',k:[{h:[100,81],t:-90,hd:[[103,83]],ft:[[100,133]]},{hd:[[119,65]]},{hd:[[107,47]]}]},
 inclineCurl:{db:'both',props:[['incline',104,116,78,62],['bench',98,116,26]],k:[{h:[100,108],t:-115,hd:[[88,113]],ft:[[130,133]]},{hd:[[104,95]]},{hd:[[92,78]]}]},
 oh:{db:'one',k:[{h:[100,81],t:-90,hd:[[101,8]],ft:[[100,133]]},{hd:[[86,22]]},{hd:[[88,40]]}]},
 skull:{db:'both',props:[['bench',40,108,72]],k:[{h:[98,104],t:180,hd:[[62,66]],ft:[[124,133]]},{hd:[[47,72]]},{hd:[[45,89]]}]},
+skullFloor:{db:'both',k:[{h:[92,127],t:180,hd:[[58,90]],ft:[[126,133]]},{hd:[[45,96]]},{hd:[[42,111]]}]},
 kickback:{db:'both',k:[{h:[88,84],t:-20,hd:[[104,97]],ft:[[98,133]]},{hd:[[91,92]]},{hd:[[85,82]]}]},
-dip:{foot:[4,-8],props:[['box',44,104,32,31]],k:[{h:[80,102],t:-90,hd:[[74,103]],ft:[[122,133]]},{h:[82,117],hd:[[74,103]]}]},
-calf:{toe:[108,127],props:[['box',94,128,32,7]],k:[{h:[98,77],t:-90,hd:[[102,80]],ft:[[98,130]]},{h:[98,66],hd:[[102,69]],ft:[[98,119]]}]},
-calf1:{toe:[108,127],props:[['box',94,128,32,7]],k:[{h:[98,77],t:-90,hd:[[102,80]],ft:[[98,130],[84,112]]},{h:[98,66],hd:[[102,69]],ft:[[98,119],[84,101]]}]},
+calfDb:{toes:[[109,134],[109,134]],db:'both',k:[{h:[100,81],t:-90,hd:[[101,83]],ft:[[100,132]]},{h:[100,74],hd:[[101,76]],ft:[[101,125]]}]},
+calf1Db:{toes:[[109,134]],db:'one',k:[{h:[100,81],t:-90,hd:[[101,83]],ft:[[100,132],[84,116]]},{h:[100,74],hd:[[101,76]],ft:[[101,125],[84,109]]}]},
+seatedCalf:{db:'one',toes:[[134,134],[134,134]],props:[['bench',66,104,54]],k:[{h:[96,99],t:-82,hd:[[118,94]],ft:[[125,132]]},{hd:[[118,88]],ft:[[125,125]]}]},
 wheel:{wheel:1,foot:[-8,3],k:[{h:[66,104],t:-25,hd:[[104,126]],ft:[[36,131]]},{h:[84,116],t:-5,hd:[[156,126]]}]},
-plank:{foot:[-3,4],still:1,k:[{h:[93,120.8],t:-11,hd:[[146,133]],ft:[[40,131]]},{h:[93,121.6]}]},
-pike:{foot:[-3,4],k:[{h:[86,82],t:40,hd:[[128,134]],ft:[[62,131]]},{h:[88,86],t:46}]},
-proneW:{face:-1,foot:[8,1],k:[{h:[110,127],t:180,hd:[[50,130]],ft:[[163,130]]},{t:190,hd:[[66,110]]}]},
-legraise:{k:[{h:[92,128],t:180,hd:[[94,132]],ft:[[144,124]]},{ft:[[130,90]]},{ft:[[96,76]]}]}
+crunch:{db:'one',k:[{h:[92,127],t:180,hd:[[70,118]],ft:[[124,133]]},{t:208,hd:[[72,105]]}]},
+russian:{db:'one',note:'Gira el tronco de un lado al otro',k:[{h:[88,126],t:-122,hd:[[98,121]],ft:[[124,133]]},{t:-132,hd:[[84,92]]}]}
 };
 /* normaliza: cada pose hereda de la anterior lo que no declara */
 for(const key in ANIMS){const d=ANIMS[key];let prev={};d.k=d.k.map(p=>{const q=Object.assign({},prev,p);
-  if(q.hd&&q.hd.length===1)q.hd=[q.hd[0],q.hd[0]];if(q.ft&&q.ft.length===1)q.ft=[q.ft[0],q.ft[0]];prev=q;return q;});}
+  if(q.hd&&q.hd.length===1)q.hd=[q.hd[0],q.hd[0]];if(q.ft&&q.ft.length===1)q.ft=[q.ft[0],q.ft[0]];if(q.al==null)q.al=1;prev=q;return q;});}
 
 function ik(S,T,l1,l2,s){const dx=T[0]-S[0],dy=T[1]-S[1],d=Math.hypot(dx,dy),mx=l1+l2-.01,mn=Math.abs(l1-l2)+.01,
   dc=Math.min(mx,Math.max(mn,d)),a=Math.atan2(dy,dx),c=(l1*l1+dc*dc-l2*l2)/(2*l1*dc),ph=Math.acos(Math.max(-1,Math.min(1,c)));
@@ -231,145 +228,194 @@ function ik(S,T,l1,l2,s){const dx=T[0]-S[0],dy=T[1]-S[1],d=Math.hypot(dx,dy),mx=
 const mix=(a,b,f)=>a+(b-a)*f, mixP=(a,b,f)=>[mix(a[0],b[0],f),mix(a[1],b[1],f)];
 const n1=v=>Math.round(v*10)/10, pt=p=>n1(p[0])+','+n1(p[1]);
 
-function figure(key,ov,u){
-  const d=Object.assign({},ANIMS[key],ov||{}),k=d.k,n=k.length-1;
+/* Contorno suave cerrado (Catmull-Rom a Bézier) */
+function smooth(P){const n=P.length;let d='M'+pt(P[0]);
+  for(let i=0;i<n;i++){const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],e=P[(i+2)%n];
+    d+='C'+pt([b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6])+' '+pt([c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6])+' '+pt(c);}
+  return d+'Z';}
+const prof=(a,t)=>{const x=Math.max(0,Math.min(1,t))*(a.length-1),i=Math.min(a.length-2,Math.floor(x));return mix(a[i],a[i+1],x-i);};
+function frame(p,q){const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;return {p,dx,dy,ux:dx/L,uy:dy/L,nx:-dy/L,ny:dx/L};}
+const at=(F,t,s)=>[F.p[0]+F.dx*t+F.nx*s,F.p[1]+F.dy*t+F.ny*s];
+/* Segmento corporal con volumen: ra = radios del lado +normal, rb = lado −normal */
+function seg(p,q,ra,rb){rb=rb||ra;const F=frame(p,q),A=[],B=[],N=10;
+  for(let i=0;i<=N;i++){const t=i/N;A.push(at(F,t,prof(ra,t)));B.push(at(F,t,-prof(rb,t)));}
+  const r1=(prof(ra,1)+prof(rb,1))/2,r0=(prof(ra,0)+prof(rb,0))/2,cq=[],cp=[];
+  for(let k=1;k<4;k++){const th=k*Math.PI/4,c=Math.cos(th),s=Math.sin(th);
+    cq.push([q[0]+r1*(F.nx*c+F.ux*s),q[1]+r1*(F.ny*c+F.uy*s)]);
+    cp.push([p[0]+r0*(-F.nx*c-F.ux*s),p[1]+r0*(-F.ny*c-F.uy*s)]);}
+  return smooth(A.concat(cq,B.reverse(),cp));}
+/* Vientre muscular: lente sobre un lado del segmento (side ±1) o cubriendo ambos (side 0) */
+function belly(p,q,ra,rb,side,t0,t1,sc){rb=rb||ra;sc=sc||1;const F=frame(p,q),O=[],I=[],N=8;
+  for(let i=0;i<=N;i++){const s=i/N,t=mix(t0,t1,s),e=Math.pow(Math.sin(Math.PI*s),.7);
+    const ro=(side>=0?prof(ra,t):prof(rb,t))*(.22+.72*e)*sc;
+    if(side===0){O.push(at(F,t,ro));I.push(at(F,t,-prof(rb,t)*(.22+.72*e)*sc));}
+    else{O.push(at(F,t,side*ro));I.push(at(F,t,side*prof(side>0?ra:rb,t)*.16));}}
+  return smooth(O.concat(I.reverse()));}
+
+/* Perfiles corporales (radios a lo largo de cada hueso) */
+const BODY={
+  thigh:[6.4,6.3,5.8,5.2,4.5,3.9], shinB:[3.9,5,4.8,3.7,2.8,2.4], shinF:[3.7,3.5,3.2,2.9,2.6,2.3],
+  armB:[4.3,4.1,3.8,3.5,3.1,2.8], armF:[4.1,4.3,4.1,3.7,3.1,2.7], fore:[2.8,3.1,2.9,2.5,2.2,1.9],
+  foot:[2.7,2.6,2.3,1.9,1.6], neck:[3.5,3.2],
+  torF:[3,6.4,6.9,7.2,7,7.8,8.8,8.4,5.4], torB:[6.6,9.4,8.4,6.8,6.2,7,8.2,8,5],
+  torW:[6,10,9.6,8.8,8.6,9.6,11,12,9]
+};
+/* Zonas resaltadas por músculo: [parte, lado (1 +normal, −1 −normal, 0 ambos), desde, hasta] */
+const HL_SIDE={chest:['tor',1,.62,.95],abs:['tor',1,.2,.62],lats:['tor',-1,.48,.9],upback:['tor',-1,.72,1],low:['tor',-1,.26,.52],glute:['tor',-1,0,.3],
+  quad:['thigh',-1,.1,.92],ham:['thigh',1,.1,.9],calf:['shin',1,.04,.58],bi:['arm',-1,.12,.9],tri:['arm',1,.1,.9],fore:['fore',0,.04,.6]};
+const HL_FRONT={chest:['tor',0,.68,.95,.8],abs:['tor',0,.24,.62,.55],lats:['torSides',0,.55,.86],quad:['thigh',0,.1,.92],add:['thighIn',0,.1,.8],
+  bi:['arm',0,.12,.9],tri:['arm',0,.12,.9],fore:['fore',0,.04,.6],calf:['shin',0,.05,.55],upback:['tor',0,.85,1,.9]};
+
+function figure(key,ov,u,hl){
+  const d=Object.assign({},ANIMS[key],ov||{}),k=d.k,n=k.length-1,H_=new Set(hl||[]);
   const x=Math.max(0,Math.min(1,u))*n,i=Math.min(n-1,Math.floor(x)),f=x-i,a=k[i],b=k[i+1];
-  const H=mixP(a.h,b.h,f),t=mix(a.t,b.t,f)*Math.PI/180,tl=d.tl===undefined?36:d.tl;
-  const dir=[Math.cos(t),Math.sin(t)],N=[H[0]+tl*dir[0],H[1]+tl*dir[1]],HD=[N[0]+13*dir[0],N[1]+13*dir[1]];
-  const fr=!!d.front,S=fr?[[N[0]-12,N[1]],[N[0]+12,N[1]]]:[N,N],HP=fr?[[H[0]-7,H[1]],[H[0]+7,H[1]]]:[H,H];
-  const eb=d.eb||(fr?[1,-1]:[1,1]),kb=d.kb||(fr?[1,-1]:[-1,-1]);
+  const H=mixP(a.h,b.h,f),t=mix(a.t,b.t,f)*Math.PI/180,tl=d.tl===undefined?36:d.tl,al=mix(a.al,b.al,f);
+  const dir=[Math.cos(t),Math.sin(t)],N=[H[0]+tl*dir[0],H[1]+tl*dir[1]],HD=[N[0]+(d.hdo||13)*dir[0],N[1]+(d.hdo||13)*dir[1]];
+  const fr=!!d.front,S=fr?[[N[0]-12,N[1]+2],[N[0]+12,N[1]+2]]:[N,N],HP=fr?[[H[0]-6.5,H[1]],[H[0]+6.5,H[1]]]:[H,H];
+  const eb=d.eb||(fr?[1,-1]:[1,1]),kb=d.kb||(fr?[1,-1]:[-1,-1]),ll=d.ll||[27,27];
   let o='';
-  if(!d.noGround)o+=`<line class="gr" x1="6" y1="${GY}" x2="194" y2="${GY}"/>`;
+  if(!d.noGround)o+=`<line class="gr" x1="6" y1="${GY+.5}" x2="194" y2="${GY+.5}"/>`;
   for(const p of d.props||[]){
     if(p[0]==='box')o+=`<rect class="prop" x="${p[1]}" y="${p[2]}" width="${p[3]}" height="${p[4]}" rx="2"/>`;
     if(p[0]==='bench')o+=`<rect class="prop" x="${p[1]}" y="${p[2]}" width="${p[3]}" height="6" rx="2"/><rect class="prop" x="${p[1]+5}" y="${p[2]+6}" width="4" height="${GY-p[2]-6}"/><rect class="prop" x="${p[1]+p[3]-9}" y="${p[2]+6}" width="4" height="${GY-p[2]-6}"/>`;
     if(p[0]==='incline')o+=`<line class="propl" x1="${p[1]}" y1="${p[2]}" x2="${p[3]}" y2="${p[4]}"/>`;
+    if(p[0]==='rack')o+=`<rect class="rack" x="${p[1]}" y="${p[2]}" width="3" height="${GY-p[2]}"/><rect class="rack" x="${p[1]}" y="${p[2]+10}" width="11" height="2.5" rx="1"/>`;
   }
-  const arms=[0,1].map(j=>{const r=ik(S[j],mixP(a.hd[j],b.hd[j],f),19,19,eb[j]);return [S[j],r[0],r[1]];});
-  const legs=d.nolegs?[]:[0,1].map(j=>{const r=ik(HP[j],mixP(a.ft[j],b.ft[j],f),27,27,kb[j]);
-    const toe=(d.toe&&j===0)?d.toe:fr?[r[1][0]+(j?6:-6),r[1][1]+2]:[r[1][0]+(d.foot?d.foot[0]:9),r[1][1]+(d.foot?d.foot[1]:2)];
+  const arms=[0,1].map(j=>{const r=ik(S[j],mixP(a.hd[j],b.hd[j],f),19*al,19*al,eb[j]);return [S[j],r[0],r[1]];});
+  const legs=d.nolegs?[]:[0,1].map(j=>{const r=ik(HP[j],mixP(a.ft[j],b.ft[j],f),ll[0],ll[1],kb[j]);
+    const tz=d.toes&&d.toes[j];
+    const toe=tz?tz:fr?[r[1][0]+(j?5:-5),r[1][1]+2]:[r[1][0]+(d.foot?d.foot[0]:9),r[1][1]+(d.foot?d.foot[1]:2)];
     return [HP[j],r[0],r[1],toe];});
   const hands=arms.map(m=>m[2]);
-  const pl=(m,c)=>`<polyline class="${c}" points="${m.map(pt).join(' ')}"/>`;
-  const band=(p,q)=>`<line class="band" x1="${n1(p[0])}" y1="${n1(p[1])}" x2="${n1(q[0])}" y2="${n1(q[1])}"/>`;
-  if(d.band==='foot'&&legs.length)o+=band(legs[0][2],hands[0]);
-  if(d.band==='neck'&&legs.length)o+=band(legs[0][2],N);
-  if(d.band==='feet'&&legs.length)o+=band(legs[0][2],hands[0])+band(legs[1][2],hands[1]);
-  // Cuerpo con volumen: piel, polera, short y zapatillas; las extremidades del lado lejano van más apagadas
-  const L=(p,q,w,c)=>`<line class="ln ${c}" x1="${n1(p[0])}" y1="${n1(p[1])}" x2="${n1(q[0])}" y2="${n1(q[1])}" stroke-width="${w}"/>`;
-  const C=(p,r,c)=>`<circle class="${c}" cx="${n1(p[0])}" cy="${n1(p[1])}" r="${r}"/>`;
-  const arm=(m,far,halo)=>(halo?L(m[0],m[1],12,'halo')+L(m[1],m[2],10.5,'halo'):'')+L(m[0],m[1],7.5,far?'sk2':'sk')+L(m[1],m[2],6,far?'sk2':'sk')+L(m[0],mixP(m[0],m[1],.45),8.5,far?'sh2':'sh')+C(m[2],3.6,far?'fsk2':'fsk');
-  const leg=(m,far)=>L(m[0],m[1],10.5,far?'sk2':'sk')+L(m[1],m[2],8,far?'sk2':'sk')+L(m[0],mixP(m[0],m[1],.6),12,far?'st2':'st')+L(m[2],m[3],6,far?'so2':'so');
-  const P=[-dir[1],dir[0]],fs=d.face||1;
-  if(legs[1])o+=leg(legs[1],!fr);
-  if(!fr)o+=arm(arms[1],true,false);
-  o+=L(N,HD,5.5,'sk');
-  const tp=fr?[S[0],S[1],HP[1],HP[0]]:[[H[0]-P[0]*4.5,H[1]-P[1]*4.5],[N[0]-P[0]*5.5,N[1]-P[1]*5.5],[N[0]+P[0]*5.5,N[1]+P[1]*5.5],[H[0]+P[0]*4.5,H[1]+P[1]*4.5]];
-  o+=`<polygon class="tor" points="${tp.map(pt).join(' ')}"/>`;
-  if(!d.nolegs)o+=fr?L(HP[0],HP[1],11,'st'):C(H,6.5,'fst');
-  if(legs[0])o+=leg(legs[0],false);
-  o+=C(HD,8,'hair')+C(fr?[HD[0]-dir[0]*1.6,HD[1]-dir[1]*1.6]:[HD[0]+P[0]*fs*2-dir[0]*1.2,HD[1]+P[1]*fs*2-dir[1]*1.2],7,'fsk');
-  if(fr)o+=arm(arms[1],false,true);
-  o+=arm(arms[0],false,true);
-  if(d.band==='hands')o+=band(hands[0],hands[1]);
-  const dbs=h=>`<circle class="db" cx="${n1(h[0])}" cy="${n1(h[1])}" r="5"/>`;
-  const dbf=h=>`<rect class="db" x="${n1(h[0]-8)}" y="${n1(h[1]-3.5)}" width="16" height="7" rx="2"/>`;
-  if(d.db==='both')o+=dbs(hands[0]);
-  if(d.db==='one')o+=dbs(hands[0]);
+  const P=(path,c)=>`<path class="${c}" d="${path}"/>`;
+  // Partes del cuerpo
+  const legSvg=(L,c,hc)=>{let s='';const F=frame(L[2],L[3]),heel=[L[2][0]-F.ux*3+.6,L[2][1]-F.uy*3+1.2];
+    s+=P(seg(heel,L[3],BODY.foot),c);
+    s+=P(seg(L[1],L[2],BODY.shinB,BODY.shinF),c);
+    s+=P(seg(L[0],L[1],BODY.thigh),c);
+    if(fr){if(H_.has('quad'))s+=P(belly(L[0],L[1],BODY.thigh,BODY.thigh,0,.1,.92,.85),hc);
+      if(H_.has('add')){const Fq=frame(L[0],L[1]),sd=Math.sign(Fq.nx*(H[0]-L[0][0]))||1;s+=P(belly(L[0],L[1],BODY.thigh,BODY.thigh,sd,.08,.75),hc);}
+      if(H_.has('calf'))s+=P(belly(L[1],L[2],BODY.shinB,BODY.shinF,0,.05,.55,.8),hc);}
+    else{for(const m of ['quad','ham'])if(H_.has(m)){const z=HL_SIDE[m];s+=P(belly(L[0],L[1],BODY.thigh,BODY.thigh,z[1],z[2],z[3]),hc);}
+      if(H_.has('calf'))s+=P(belly(L[1],L[2],BODY.shinB,BODY.shinF,1,.04,.58),hc);}
+    return s;};
+  const armSvg=(M,c,hc)=>{let s='';
+    s+=P(seg(M[1],M[2],BODY.fore),c)+`<circle class="${c}" cx="${n1(M[2][0])}" cy="${n1(M[2][1])}" r="2.7"/>`;
+    s+=P(seg(M[0],M[1],BODY.armB,BODY.armF),c);
+    if(H_.has('fore'))s+=P(belly(M[1],M[2],BODY.fore,BODY.fore,0,.04,.6,.8),hc);
+    for(const m of ['bi','tri'])if(H_.has(m)){const z=HL_SIDE[m];s+=P(fr?belly(M[0],M[1],BODY.armB,BODY.armF,0,.12,.9,.8):belly(M[0],M[1],BODY.armB,BODY.armF,z[1],z[2],z[3]),hc);}
+    s+=`<circle class="${c}" cx="${n1(M[0][0])}" cy="${n1(M[0][1])}" r="5.4"/>`;
+    if(H_.has('delt'))s+=`<circle class="${hc}" cx="${n1(M[0][0])}" cy="${n1(M[0][1])}" r="4.3"/>`;
+    return s;};
+  const torsoSvg=()=>{let s='';const bot=[H[0]-dir[0]*5,H[1]-dir[1]*5],L=tl+5,tt=v=>(v*tl+5)/L;
+    if(tl>0){if(fr)s+=P(seg(bot,N,BODY.torW),'b1');else s+=P(seg(bot,N,BODY.torF,BODY.torB),'b1');}
+    for(const m of H_){if(tl<=0)break;
+      if(fr){const z=HL_FRONT[m];if(!z||!z[0].startsWith('tor'))continue;
+        if(z[0]==='torSides'){s+=P(belly(bot,N,BODY.torW,BODY.torW,1,tt(z[2]),tt(z[3])),'hl')+P(belly(bot,N,BODY.torW,BODY.torW,-1,tt(z[2]),tt(z[3])),'hl');}
+        else s+=P(belly(bot,N,BODY.torW,BODY.torW,0,tt(z[2]),tt(z[3]),z[4]),'hl');}
+      else{const z=HL_SIDE[m];if(!z||z[0]!=='tor')continue;s+=P(belly(bot,N,BODY.torF,BODY.torB,z[1],tt(z[2]),tt(z[3])),'hl');}}
+    // cuello y cabeza
+    const nk=[N[0]+dir[0]*1,N[1]+dir[1]*1],hb=[HD[0]-dir[0]*5,HD[1]-dir[1]*5];
+    s+=P(seg(nk,hb,BODY.neck),'b1');
+    if(fr){const ang=n1(t*180/Math.PI+90);s+=`<ellipse class="b1" cx="${n1(HD[0])}" cy="${n1(HD[1])}" rx="6.3" ry="7.8" transform="rotate(${ang} ${n1(HD[0])} ${n1(HD[1])})"/>`;}
+    else{const nf=[-dir[1],dir[0]],L=(x,y)=>[HD[0]+nf[0]*x+dir[0]*y,HD[1]+nf[1]*x+dir[1]*y];
+      s+=P(smooth([[0,8.2],[4.2,7],[6.2,3.4],[6.6,.6],[7.6,-1.4],[6.6,-2.8],[6.4,-4.4],[5.4,-6.6],[2.6,-7.6],[-.6,-5.4],[-4.6,-4],[-6.4,-.4],[-5.6,4.4],[-3,7.4]].map(q=>L(q[0],q[1]))),'b1');}
+    return s;};
+  if(fr){
+    if(!d.legsFront)legs.forEach(L=>o+=legSvg(L,'b1','hl'));
+    o+=torsoSvg();
+    if(d.legsFront)legs.forEach(L=>o+=legSvg(L,'b1','hl'));
+    arms.forEach(M=>o+=armSvg(M,'b1','hl'));
+  }else{
+    if(legs[1])o+=legSvg(legs[1],'b2','hl2');
+    o+=armSvg(arms[1],'b2','hl2');
+    o+=torsoSvg();
+    if(legs[0])o+=legSvg(legs[0],'b1','hl');
+    o+=armSvg(arms[0],'b1','hl');
+  }
+  // Carga
+  const plate=(h,r)=>`<circle class="iron" cx="${n1(h[0])}" cy="${n1(h[1])}" r="${r}"/><circle class="hub" cx="${n1(h[0])}" cy="${n1(h[1])}" r="${r>6?1.8:1.4}"/>`;
+  const dbf=h=>`<rect class="iron" x="${n1(h[0]-8.5)}" y="${n1(h[1]-4.5)}" width="4" height="9" rx="1"/><rect class="iron" x="${n1(h[0]+4.5)}" y="${n1(h[1]-4.5)}" width="4" height="9" rx="1"/><rect class="iron" x="${n1(h[0]-4.6)}" y="${n1(h[1]-1.2)}" width="9.2" height="2.4"/>`;
+  if(d.db==='both'||d.db==='one')o+=plate(hands[0],5.2);
+  if(d.db==='bar')o+=plate(hands[0],PR);
   if(d.db==='front')o+=dbf(hands[0])+dbf(hands[1]);
-  if(d.db==='goblet'){const m=mixP(hands[0],hands[1],.5);o+=`<rect class="db" x="${n1(m[0]-4.5)}" y="${n1(m[1]-7)}" width="9" height="14" rx="2"/>`;}
-  if(d.db==='pack')o+=`<rect class="db" x="${n1(hands[0][0]-8)}" y="${n1(hands[0][1]-3)}" width="16" height="19" rx="4"/>`;
-  if(d.wheel)o+=`<circle class="whl" cx="${n1(hands[0][0])}" cy="${n1(hands[0][1])}" r="8"/>`;
+  if(d.db==='goblet'){const m=mixP(hands[0],hands[1],.5);o+=`<rect class="iron" x="${n1(m[0]-4.5)}" y="${n1(m[1]-8)}" width="9" height="4" rx="1"/><rect class="iron" x="${n1(m[0]-4.5)}" y="${n1(m[1]+4)}" width="9" height="4" rx="1"/><rect class="iron" x="${n1(m[0]-1.2)}" y="${n1(m[1]-4.5)}" width="2.4" height="9"/>`;}
+  if(d.wheel)o+=`<circle class="whl" cx="${n1(hands[0][0])}" cy="${n1(hands[0][1])}" r="7.5"/><circle class="hub" cx="${n1(hands[0][0])}" cy="${n1(hands[0][1])}" r="1.6"/>`;
   if(d.note)o+=`<text class="nt" x="100" y="146" text-anchor="middle">${d.note}</text>`;
   return o;
 }
+
 /* ===== Datos: ejercicios ===== */
-// n nombre · m músculos · a [animación, ajustes] · w usa carga en kg · c claves · e error común · r reps por fase (core) · u unidad
+// n nombre · m músculos · h zonas resaltadas · a [animación, ajustes] · w carga (1 mancuernas, kg por mancuerna; 2 barra, kg totales) · c claves · e error común · r reps por fase (abdomen) · u unidad
+const BENCH_BAR={db:'bar',props:[['bench',40,108,72],['rack',56,57]]};
 const EX={
-squat:{n:'Sentadilla con peso corporal',m:'Cuádriceps, glúteos',a:['squat'],c:['Pies al ancho de los hombros, puntas levemente hacia afuera.','Baja como si te sentaras en una silla, hasta que los muslos queden paralelos al suelo.','Talones siempre apoyados y pecho arriba.'],e:'Dejar que las rodillas se junten hacia adentro al subir.'},
-goblet:{n:'Sentadilla goblet',m:'Cuádriceps, glúteos',a:['goblet'],w:1,c:['Sostén una mancuerna en vertical pegada al pecho, codos hacia abajo.','Baja entre las rodillas con la espalda recta hasta que los muslos queden paralelos.','Empuja el suelo con todo el pie para subir.'],e:'Redondear la espalda o separar la mancuerna del pecho.'},
-lunge:{n:'Estocada atrás',m:'Cuádriceps, glúteos',a:['lunge'],c:['Da un paso largo hacia atrás y baja hasta que la rodilla trasera casi toque el suelo.','El peso va en el talón de la pierna delantera.','Completa las repeticiones de un lado y luego cambia. Las repeticiones son por pierna.'],e:'Paso demasiado corto, que carga la rodilla delantera.'},
-lungeDb:{n:'Estocada atrás con mancuernas',m:'Cuádriceps, glúteos',a:['lunge',{db:'both'}],w:1,c:['Una mancuerna en cada mano, brazos estirados a los costados.','Paso largo hacia atrás, tronco erguido, rodilla trasera casi al suelo.','Sube empujando con el talón delantero. Repeticiones por pierna.'],e:'Inclinar el tronco hacia adelante para compensar el peso.'},
-bulg:{n:'Sentadilla búlgara',m:'Cuádriceps, glúteos',a:['bulg',{db:'both'}],w:1,c:['Empeine del pie trasero apoyado en el banco, pie delantero a un paso largo.','Baja en vertical hasta que el muslo delantero quede paralelo al suelo.','Parte sin peso hasta dominar el equilibrio. Repeticiones por pierna.'],e:'Pie delantero muy cerca del banco: el talón se levanta.'},
-sumo:{n:'Sentadilla sumo',m:'Aductores, glúteos, cuádriceps',a:['sumo',{db:null}],c:['Pies bien separados, puntas hacia afuera en 45°.','Baja con el tronco erguido, rodillas apuntando a las puntas de los pies.','Aprieta los glúteos al subir.'],e:'Rodillas que caen hacia adentro.'},
-sumoDb:{n:'Sentadilla sumo con mancuerna',m:'Aductores, glúteos, cuádriceps',a:['sumo'],w:1,c:['Sostén una mancuerna con ambas manos frente al pecho o colgando entre las piernas.','Pies anchos, puntas hacia afuera; baja con el tronco erguido.','Rodillas siempre en línea con las puntas de los pies.'],e:'Inclinarse hacia adelante y convertirlo en un peso muerto.'},
-bridge:{n:'Puente de glúteos',m:'Glúteos, isquiotibiales',a:['bridge'],c:['Boca arriba, rodillas flexionadas, talones cerca de los glúteos.','Sube la cadera hasta alinear rodillas, cadera y hombros.','Aprieta los glúteos 1 segundo arriba y baja lento.'],e:'Arquear la zona lumbar en vez de subir con los glúteos.'},
-bridgeDb:{n:'Puente de glúteos con mancuerna',m:'Glúteos, isquiotibiales',a:['bridgeDb'],w:1,c:['Apoya la mancuerna sobre el pliegue de la cadera y sujétala con las manos.','Sube la cadera empujando con los talones.','Pausa de 1 segundo arriba, costillas abajo.'],e:'Empujar con la punta de los pies: lo sentirás en los cuádriceps y no en los glúteos.'},
-thrust:{n:'Hip thrust en banco',m:'Glúteos, isquiotibiales',a:['thrust'],w:1,c:['Apoya la parte alta de la espalda en el borde del banco, mancuerna sobre la cadera.','Sube hasta que el tronco quede paralelo al suelo, mentón hacia el pecho.','Arriba las canillas quedan verticales. Pausa de 1 segundo.'],e:'Subir de más arqueando la zona lumbar.'},
-bridge1:{n:'Puente de glúteos a una pierna',m:'Glúteos, isquiotibiales',a:['bridge1'],c:['Igual que el puente, con una pierna estirada en el aire.','Mantén la cadera nivelada, sin que caiga hacia un lado.','Repeticiones por pierna.'],e:'Girar la cadera al subir.'},
-gm:{n:'Buenos días con banda',m:'Isquiotibiales, glúteos, zona lumbar',a:['gm'],c:['Pisa la banda con ambos pies y pásala por detrás del cuello, manos sujetándola en los hombros.','Lleva la cadera hacia atrás con las rodillas apenas flexionadas y la espalda recta.','Baja hasta sentir tensión detrás de los muslos y vuelve apretando los glúteos.'],e:'Redondear la espalda al bajar.'},
-rdl:{n:'Peso muerto rumano con mancuernas',m:'Isquiotibiales, glúteos, zona lumbar',a:['rdl'],w:1,c:['Mancuernas frente a los muslos, rodillas levemente flexionadas.','Lleva la cadera hacia atrás y desliza las mancuernas pegadas a las piernas hasta media canilla.','Espalda recta siempre; sube empujando la cadera hacia adelante.'],e:'Doblar las rodillas como en una sentadilla o redondear la espalda.'},
-pushup:{n:'Flexiones de brazos',m:'Pectoral, tríceps, hombros',a:['pushup'],c:['Manos algo más abiertas que los hombros; cuerpo en línea recta de cabeza a talones.','Baja hasta que el pecho quede a un puño del suelo, codos a 45° del tronco.','Si no completas el rango, apoya las rodillas o las manos en una silla.'],e:'Dejar caer la cadera o abrir los codos a 90°.'},
-pushupFeet:{n:'Flexiones con pies elevados',m:'Pectoral superior, hombros, tríceps',a:['pushupFeet'],c:['Pies sobre una silla firme o un peldaño, manos en el suelo.','Abdomen y glúteos apretados para que la cadera no caiga.','Si aún es muy difícil, haz flexiones normales con bajada de 3 segundos.'],e:'Hundir la zona lumbar.'},
-pushupPause:{n:'Flexiones con pausa',m:'Pectoral, tríceps, hombros',a:['pushup'],c:['Baja en 3 segundos.','Mantén 2 segundos abajo, sin apoyar el pecho.','Sube rápido y controlado.'],e:'Acortar el recorrido cuando aparece la fatiga.'},
-floorpress:{n:'Press de pecho en el suelo',m:'Pectoral, tríceps',a:['floorpress'],w:1,c:['Boca arriba, rodillas flexionadas, una mancuerna en cada mano sobre el pecho.','Baja hasta que la parte alta de los brazos toque el suelo, codos a 45° del tronco.','Empuja hacia arriba y junta levemente las mancuernas.'],e:'Rebotar los codos en el suelo.'},
-floorpressN:{n:'Press en el suelo con agarre neutro',m:'Pectoral, tríceps',a:['floorpress'],w:1,c:['Igual que el press en el suelo, con las palmas mirándose entre sí.','Codos pegados al tronco al bajar: más trabajo de tríceps y hombros más cómodos.','Pausa de 1 segundo abajo.'],e:'Perder la tensión al apoyar los brazos.'},
-benchpress:{n:'Press de banca con mancuernas',m:'Pectoral, tríceps, hombros',a:['benchpress'],w:1,c:['Acostado en el banco, pies firmes en el suelo, escápulas juntas.','Baja las mancuernas a los costados del pecho, codos a 45° del tronco.','Sube sin chocar las mancuernas ni bloquear de golpe los codos.'],e:'Levantar los glúteos del banco.'},
-incline:{n:'Press inclinado con mancuernas',m:'Pectoral superior, hombros',a:['incline'],w:1,c:['Banco inclinado a 30-45°.','Baja las mancuernas a la altura de la parte alta del pecho.','Empuja en vertical, no hacia la cara.'],e:'Inclinar demasiado el banco: pasa a ser un press de hombros.'},
-fly:{n:'Aperturas en el suelo',m:'Pectoral',a:['fly'],w:1,c:['Boca arriba, mancuernas sobre el pecho, codos levemente flexionados.','Abre los brazos en arco hasta que los codos rocen el suelo.','Cierra como si abrazaras un árbol. Usa menos peso que en el press.'],e:'Estirar los codos por completo o usar demasiado peso.'},
-flyBench:{n:'Aperturas en banco',m:'Pectoral',a:['flyBench'],w:1,c:['Acostado en el banco, mancuernas arriba con las palmas enfrentadas.','Abre en arco hasta sentir el pecho estirado, sin bajar más que los hombros.','Codos con una flexión leve y fija todo el recorrido.'],e:'Bajar de más y forzar el hombro.'},
-bandRow:{n:'Remo sentado con banda',m:'Dorsales, espalda media, bíceps',a:['bandRow'],c:['Sentado con las piernas casi estiradas, banda pasada por la planta de los pies.','Tira llevando los codos hacia atrás, pegados al tronco, y junta las escápulas.','Pausa de 1 segundo atrás; vuelve lento. Acorta la banda para más resistencia.'],e:'Balancear el tronco para ayudarse.'},
-bandRowW:{n:'Remo sentado con banda, codos abiertos',m:'Espalda alta, deltoides posterior',a:['bandRow'],c:['Misma posición que el remo sentado, con las palmas hacia abajo.','Tira hacia el pecho con los codos abiertos a la altura de los hombros.','Junta las escápulas 1 segundo.'],e:'Encoger los hombros hacia las orejas.'},
-row1:{n:'Remo a una mano con mancuerna',m:'Dorsales, espalda media, bíceps',a:['row1',{props:[['box',104,106,30,29]]}],w:1,c:['Apoya la mano libre en una silla firme, espalda plana y paralela al suelo.','Lleva la mancuerna hacia la cadera, codo pegado al cuerpo.','Baja estirando todo el brazo. Repeticiones por lado.'],e:'Girar el tronco para subir el peso.'},
-row1b:{n:'Remo a una mano en banco',m:'Dorsales, espalda media, bíceps',a:['row1'],w:1,c:['Mano y rodilla del mismo lado sobre el banco, espalda plana.','Tira la mancuerna hacia la cadera, no hacia el hombro.','Pausa arriba y baja en 2 segundos. Repeticiones por lado.'],e:'Tirar con el bíceps en vez de llevar el codo hacia atrás.'},
-bandBent:{n:'Remo inclinado con banda',m:'Dorsales, espalda media',a:['bent',{db:null,band:'foot'}],c:['Pisa la banda, inclina el tronco unos 45° con la espalda recta.','Tira con ambas manos hacia la cintura, codos pegados.','Junta las escápulas arriba y baja controlando.'],e:'Enderezarse en cada repetición.'},
-dbBent:{n:'Remo inclinado con mancuernas',m:'Dorsales, espalda media, zona lumbar',a:['bent'],w:1,c:['Rodillas levemente flexionadas, tronco inclinado, espalda recta.','Sube ambas mancuernas hacia la cintura.','Mantén el tronco quieto todo el tiempo.'],e:'Redondear la espalda cuando el peso es excesivo.'},
-pullover:{n:'Pullover en el suelo',m:'Dorsales, pectoral',a:['pullover'],w:1,c:['Boca arriba, una mancuerna sujeta con ambas manos sobre el pecho.','Llévala en arco por detrás de la cabeza con los codos apenas flexionados.','Vuelve tirando con la espalda. Costillas abajo, sin arquear la zona lumbar.'],e:'Doblar los codos y convertirlo en ejercicio de tríceps.'},
-pulloverBench:{n:'Pullover en banco',m:'Dorsales, pectoral',a:['pulloverBench'],w:1,c:['Acostado a lo largo del banco, cabeza en el borde.','Baja la mancuerna por detrás de la cabeza hasta sentir el estiramiento en los dorsales.','Vuelve hasta la vertical del pecho.'],e:'Bajar más de lo que permite el hombro.'},
-bandPress:{n:'Press de hombros con banda',m:'Deltoides, tríceps',a:['press',{db:null,band:'foot'}],c:['Pisa la banda, manos a la altura de los hombros con las palmas al frente.','Empuja hacia arriba hasta estirar los brazos, sin arquear la espalda.','Baja lento hasta los hombros.'],e:'Inclinarse hacia atrás al empujar.'},
-dbPress:{n:'Press de hombros con mancuernas',m:'Deltoides, tríceps',a:['press'],w:1,c:['De pie, abdomen y glúteos apretados.','Sube las mancuernas hasta arriba de la cabeza.','Baja hasta la altura de las orejas.'],e:'Arquear la zona lumbar.'},
-pressSeated:{n:'Press de hombros sentado',m:'Deltoides, tríceps',a:['pressSeated'],w:1,c:['Sentado en el banco (con respaldo vertical si lo tiene), pies firmes.','Empuja las mancuernas hacia arriba sin chocarlas.','Baja controlando en 2 segundos.'],e:'Despegar la espalda del respaldo.'},
-bandLat:{n:'Elevaciones laterales con banda',m:'Deltoides lateral',a:['lat',{db:null,band:'feet'}],c:['Pisa la banda, brazos a los costados.','Sube los brazos hacia los lados hasta la altura de los hombros.','Baja en 2 segundos, sin soltar la tensión.'],e:'Subir encogiendo los hombros.'},
-dbLat:{n:'Elevaciones laterales con mancuernas',m:'Deltoides lateral',a:['lat'],w:1,c:['Codos levemente flexionados, mancuernas a los costados.','Sube hasta la altura de los hombros, como si vertieras una jarra.','Usa poco peso: aquí manda la técnica.'],e:'Balancear el cuerpo para subir el peso.'},
-pullapart:{n:'Separación de banda',m:'Deltoides posterior, espalda alta',a:['pullapart'],c:['Brazos estirados al frente a la altura del pecho, banda tomada con ambas manos.','Separa las manos hasta que la banda toque el pecho.','Junta las escápulas y vuelve lento.'],e:'Doblar los codos o subir los hombros.'},
-bandCurl:{n:'Curl de bíceps con banda',m:'Bíceps',a:['curl',{db:null,band:'foot'}],c:['Pisa la banda, palmas hacia adelante.','Flexiona los codos sin moverlos del costado del cuerpo.','Aprieta arriba y baja en 2-3 segundos.'],e:'Adelantar los codos o balancear el tronco.'},
-dbCurl:{n:'Curl de bíceps con mancuernas',m:'Bíceps',a:['curl'],w:1,c:['De pie, palmas hacia adelante.','Sube ambas mancuernas (o alternando) con los codos fijos.','Baja estirando todo el brazo.'],e:'Usar impulso con la espalda.'},
-inclineCurl:{n:'Curl inclinado en banco',m:'Bíceps',a:['inclineCurl'],w:1,c:['Banco inclinado a 60°, brazos colgando detrás del tronco.','Sube sin que los codos se adelanten.','Baja lento hasta estirar por completo.'],e:'Despegar los hombros del respaldo.'},
-bandHammer:{n:'Curl martillo con banda',m:'Bíceps, braquial, antebrazo',a:['curl',{db:null,band:'foot'}],c:['Pisa la banda y tómala con las palmas mirándose entre sí.','Sube con los pulgares hacia arriba.','Codos pegados al tronco.'],e:'Girar las muñecas durante el recorrido.'},
-dbHammer:{n:'Curl martillo',m:'Bíceps, braquial, antebrazo',a:['curl'],w:1,c:['Mancuernas con las palmas mirándose entre sí.','Sube sin girar las muñecas.','Controla la bajada.'],e:'Balancear el cuerpo.'},
-bandOH:{n:'Extensión de tríceps con banda sobre la cabeza',m:'Tríceps',a:['oh',{db:null,band:'foot'}],c:['Pisa un extremo de la banda con el pie de atrás y toma el otro por detrás de la cabeza.','Estira los brazos hacia arriba manteniendo los codos apuntando al techo.','Baja lento por detrás de la cabeza.'],e:'Abrir los codos hacia los lados.'},
-dbOH:{n:'Extensión de tríceps sobre la cabeza',m:'Tríceps',a:['oh'],w:1,c:['Una mancuerna sujeta con ambas manos sobre la cabeza.','Baja por detrás de la cabeza doblando solo los codos.','Estira sin bloquear de golpe.'],e:'Arquear la espalda; aprieta el abdomen.'},
-skull:{n:'Press francés en banco',m:'Tríceps',a:['skull'],w:1,c:['Acostado, mancuernas arriba con las palmas enfrentadas.','Dobla solo los codos y baja las mancuernas a los lados de la cabeza.','La parte alta de los brazos no se mueve.'],e:'Abrir los codos o mover los hombros.'},
-packGm:{n:'Buenos días con mochila',m:'Isquiotibiales, glúteos, zona lumbar',a:['gm',{band:null,db:'pack'}],w:1,c:['Abraza una mochila cargada (libros o botellas) contra el pecho. Parte sin peso, con las manos en el pecho, hasta dominar el gesto.','Lleva la cadera hacia atrás con las rodillas apenas flexionadas y la espalda recta.','Baja hasta sentir tensión detrás de los muslos y vuelve apretando los glúteos.'],e:'Redondear la espalda al bajar.'},
-packRow:{n:'Remo a una mano con mochila',m:'Dorsales, espalda media, bíceps',a:['row1',{db:'pack',props:[['box',104,106,30,29]]}],w:1,c:['Apoya la mano libre en una silla firme, espalda plana y paralela al suelo.','Toma la mochila cargada por el asa y llévala hacia la cadera, codo pegado al cuerpo.','Baja estirando todo el brazo. Repeticiones por lado.'],e:'Girar el tronco para subir el peso.'},
-packBent:{n:'Remo inclinado con mochila',m:'Dorsales, espalda media',a:['bent',{db:'pack'}],w:1,c:['Toma la mochila cargada con ambas manos, inclina el tronco unos 45° con la espalda recta.','Tira hacia la cintura con los codos pegados al cuerpo.','Junta las escápulas arriba y baja controlando.'],e:'Enderezarse en cada repetición.'},
-packBentW:{n:'Remo inclinado con mochila, codos abiertos',m:'Espalda alta, deltoides posterior',a:['bent',{db:'pack'}],w:1,c:['Misma posición que el remo inclinado, tomando la mochila por los costados.','Tira hacia el pecho con los codos abiertos a la altura de los hombros.','Junta las escápulas 1 segundo. Usa menos peso que en el remo a la cintura.'],e:'Encoger los hombros hacia las orejas.'},
-pike:{n:'Flexiones en pica',m:'Deltoides, tríceps',a:['pike'],c:['Manos y pies en el suelo, cadera bien arriba formando una V invertida.','Dobla los codos y baja la cabeza hacia el suelo, entre las manos y un poco por delante de ellas.','Empuja hasta estirar los brazos. Acerca los pies a las manos para hacerlo más difícil.'],e:'Bajar la cadera y convertirlo en una flexión normal.'},
-bottleLat:{n:'Elevaciones laterales con botellas',m:'Deltoides lateral',a:['lat'],c:['Una botella llena de 1,5 a 2 litros en cada mano, brazos a los costados.','Sube los brazos hacia los lados hasta la altura de los hombros, codos levemente flexionados.','Baja en 3 segundos. Cuando sobre, pasa a bidones de 5 litros.'],e:'Balancear el cuerpo para subir el peso.'},
-proneW:{n:'W tumbado boca abajo',m:'Deltoides posterior, espalda alta',a:['proneW'],c:['Boca abajo, brazos estirados al frente, mirada al suelo.','Despega un poco el pecho y lleva los codos hacia atrás hasta formar una W con los brazos.','Junta las escápulas 2 segundos y vuelve a estirar sin apoyar las manos.'],e:'Levantar la cabeza y arquear el cuello.'},
-packCurl:{n:'Curl de bíceps con mochila',m:'Bíceps',a:['curl',{db:'pack'}],w:1,c:['De pie, toma la mochila cargada por el asa con ambas manos, palmas hacia arriba.','Flexiona los codos sin moverlos del costado del cuerpo.','Aprieta arriba y baja en 2-3 segundos.'],e:'Adelantar los codos o balancear el tronco.'},
-bottleHammer:{n:'Curl martillo con bidones',m:'Bíceps, braquial, antebrazo',a:['curl'],c:['Un bidón de agua de 5 litros (o una botella llena) en cada mano, palmas mirándose entre sí.','Sube con los pulgares hacia arriba, codos pegados al tronco.','Baja en 3 segundos. Si queda liviano, hazlo de a un brazo con pausa arriba.'],e:'Girar las muñecas durante el recorrido.'},
-packOH:{n:'Extensión de tríceps con mochila sobre la cabeza',m:'Tríceps',a:['oh',{db:'pack'}],w:1,c:['Toma la mochila cargada con ambas manos y súbela sobre la cabeza.','Baja por detrás de la cabeza doblando solo los codos, que apuntan al techo.','Estira sin bloquear de golpe.'],e:'Abrir los codos hacia los lados.'},
-diamond:{n:'Flexiones diamante',m:'Tríceps, pectoral',a:['pushup'],c:['Manos juntas bajo el pecho, formando un rombo con pulgares e índices.','Codos pegados al tronco al bajar.','Apoya las rodillas si no llegas a las repeticiones.'],e:'Abrir los codos hacia afuera.'},
-kickback:{n:'Patada de tríceps',m:'Tríceps',a:['kickback'],w:1,c:['Tronco inclinado, parte alta de los brazos pegada al tronco y paralela al suelo.','Estira los codos hacia atrás y aprieta 1 segundo.','Solo se mueve el antebrazo.'],e:'Balancear el brazo completo.'},
-benchDip:{n:'Fondos en banco',m:'Tríceps, pectoral',a:['dip'],c:['Manos en el borde del banco, piernas estiradas al frente.','Baja hasta que los codos lleguen a 90°, espalda cerca del banco.','Sube estirando los codos. Dobla las rodillas para hacerlo más fácil.'],e:'Bajar más de 90° y cargar el hombro.'},
-chairDip:{n:'Fondos en silla',m:'Tríceps, pectoral',a:['dip'],c:['Manos en el borde de una silla firme apoyada contra la pared.','Baja hasta 90° de codos con la espalda cerca de la silla.','Dobla las rodillas para hacerlo más fácil.'],e:'Bajar más de 90° y cargar el hombro.'},
-calf:{n:'Elevación de talones',m:'Pantorrillas',a:['calf'],c:['Puntas de los pies en un peldaño, una mano en la pared para el equilibrio.','Sube lo más alto posible y mantén 1 segundo.','Baja el talón por debajo del peldaño en 2 segundos.'],e:'Rebotar abajo.'},
-calfDb:{n:'Elevación de talones con mancuerna',m:'Pantorrillas',a:['calf',{db:'one'}],w:1,c:['Mancuerna en una mano, la otra en la pared.','Sube al máximo y mantén 1 segundo arriba.','Baja el talón por debajo del peldaño.'],e:'Acortar el recorrido.'},
-calf1:{n:'Elevación de talones a una pierna',m:'Pantorrillas',a:['calf1'],c:['Una sola pierna sobre el peldaño, la otra recogida atrás.','Sube al máximo, pausa de 1 segundo, baja lento.','Repeticiones por pierna.'],e:'Doblar la rodilla para ayudarse.'},
-calf1Db:{n:'Elevación de talones a una pierna con mancuerna',m:'Pantorrillas',a:['calf1',{db:'one'}],w:1,c:['Mancuerna en la mano del lado que trabaja.','Sube al máximo, pausa de 1 segundo, baja lento.','Repeticiones por pierna.'],e:'Doblar la rodilla para ayudarse.'},
-wheel:{n:'Rueda abdominal de rodillas',m:'Abdomen',a:['wheel'],r:['6-10','8-12','10-15'],c:['De rodillas sobre una colchoneta, rueda bajo los hombros.','Rueda hacia adelante con el abdomen y los glúteos apretados, solo hasta donde mantengas la espalda recta.','Vuelve tirando con el abdomen, no con la cadera.'],e:'Dejar caer la zona lumbar. Si pasa, acorta el recorrido.'},
-plank:{n:'Plancha frontal',m:'Abdomen, zona lumbar',a:['plank'],r:['30','45','60'],u:'s',c:['Antebrazos en el suelo, codos bajo los hombros.','Cuerpo en línea recta, glúteos y abdomen apretados.','Respira normal; termina la serie cuando pierdas la posición.'],e:'Cadera caída o demasiado arriba.'},
-legraise:{n:'Elevación de piernas tumbado',m:'Abdomen inferior',a:['legraise'],r:['8-12','12-15','15-20'],c:['Boca arriba, manos junto a la cadera, zona lumbar pegada al suelo.','Sube las piernas juntas hasta la vertical.','Baja lento sin tocar el suelo. Dobla las rodillas para hacerlo más fácil.'],e:'Despegar la zona lumbar del suelo al bajar.'}
+dbSquat:{n:'Sentadilla con mancuernas',m:'Cuádriceps, glúteos',h:['quad','glute'],a:['dbSquat'],w:1,c:['Una mancuerna en cada mano, brazos estirados a los costados.','Baja con el pecho arriba hasta que los muslos queden paralelos al suelo.','Empuja el suelo con todo el pie; las mancuernas no se separan de los costados.'],e:'Dejar que las rodillas se junten hacia adentro al subir.'},
+goblet:{n:'Sentadilla goblet',m:'Cuádriceps, glúteos',h:['quad','glute'],a:['goblet'],w:1,c:['Sostén una mancuerna en vertical pegada al pecho, codos hacia abajo.','Baja entre las rodillas con la espalda recta hasta que los muslos queden paralelos.','Empuja el suelo con todo el pie para subir.'],e:'Redondear la espalda o separar la mancuerna del pecho.'},
+lungeDb:{n:'Estocada atrás con mancuernas',m:'Cuádriceps, glúteos',h:['quad','glute'],a:['lunge'],w:1,c:['Una mancuerna en cada mano, brazos estirados a los costados.','Paso largo hacia atrás, tronco erguido, rodilla trasera casi al suelo.','Sube empujando con el talón delantero. Repeticiones por pierna.'],e:'Inclinar el tronco hacia adelante para compensar el peso.'},
+bulg:{n:'Sentadilla búlgara',m:'Cuádriceps, glúteos',h:['quad','glute'],a:['bulg'],w:1,c:['Empeine del pie trasero apoyado en el banco, pie delantero a un paso largo.','Baja en vertical hasta que el muslo delantero quede paralelo al suelo.','Parte con mancuernas livianas hasta dominar el equilibrio. Repeticiones por pierna.'],e:'Pie delantero muy cerca del banco: el talón se levanta.'},
+sumoDb:{n:'Sentadilla sumo con mancuerna',m:'Aductores, glúteos, cuádriceps',h:['add','quad'],a:['sumo'],w:1,c:['Sostén una mancuerna con ambas manos frente al pecho o colgando entre las piernas.','Pies anchos, puntas hacia afuera; baja con el tronco erguido.','Rodillas siempre en línea con las puntas de los pies.'],e:'Inclinarse hacia adelante y convertirlo en un peso muerto.'},
+bridgeDb:{n:'Puente de glúteos con mancuerna',m:'Glúteos, isquiotibiales',h:['glute','ham'],a:['bridgeDb'],w:1,c:['Boca arriba, rodillas flexionadas; apoya la mancuerna sobre el pliegue de la cadera.','Sube la cadera empujando con los talones.','Pausa de 1 segundo arriba, costillas abajo.'],e:'Empujar con la punta de los pies: lo sentirás en los cuádriceps y no en los glúteos.'},
+bbBridge:{n:'Puente de glúteos con barra',m:'Glúteos, isquiotibiales',h:['glute','ham'],a:['bridgeDb',{db:'bar'}],w:2,c:['Sentado en el suelo, rueda la barra sobre las piernas hasta el pliegue de la cadera. Pon una toalla doblada debajo.','Acuéstate con las rodillas flexionadas y sube la cadera empujando con los talones.','Pausa de 1 segundo arriba con los glúteos apretados; baja controlando.'],e:'Arquear la zona lumbar en vez de subir con los glúteos.'},
+bridge1Db:{n:'Puente a una pierna con mancuerna',m:'Glúteos, isquiotibiales',h:['glute','ham'],a:['bridge1Db'],w:1,c:['Mancuerna sobre la cadera, sujeta con ambas manos.','Una pierna estirada en el aire; sube la cadera empujando con el talón de la otra.','Cadera nivelada, sin girar. Repeticiones por pierna.'],e:'Girar la cadera al subir.'},
+thrust:{n:'Hip thrust con mancuerna en banco',m:'Glúteos, isquiotibiales',h:['glute','ham'],a:['thrust'],w:1,c:['Apoya la parte alta de la espalda en el borde del banco, mancuerna sobre la cadera.','Sube hasta que el tronco quede paralelo al suelo, mentón hacia el pecho.','Arriba las canillas quedan verticales. Pausa de 1 segundo.'],e:'Subir de más arqueando la zona lumbar.'},
+bbThrust:{n:'Hip thrust con barra en banco',m:'Glúteos, isquiotibiales',h:['glute','ham'],a:['thrust',{db:'bar'}],w:2,c:['Espalda alta en el borde del banco; rueda la barra hasta el pliegue de la cadera, con una toalla para amortiguar.','Sube hasta que el tronco quede paralelo al suelo, mentón hacia el pecho.','Canillas verticales arriba y pausa de 1 segundo.'],e:'Subir de más arqueando la zona lumbar.'},
+rdl:{n:'Peso muerto rumano con mancuernas',m:'Isquiotibiales, glúteos, zona lumbar',h:['ham','glute','low'],a:['rdl'],w:1,c:['Mancuernas frente a los muslos, rodillas levemente flexionadas.','Lleva la cadera hacia atrás y desliza las mancuernas pegadas a las piernas hasta media canilla.','Espalda recta siempre; sube empujando la cadera hacia adelante.'],e:'Doblar las rodillas como en una sentadilla o redondear la espalda.'},
+bbRdl:{n:'Peso muerto rumano con barra',m:'Isquiotibiales, glúteos, zona lumbar',h:['ham','glute','low'],a:['rdl',{db:'bar'}],w:2,c:['Levanta la barra del suelo como en el peso muerto y párate con ella frente a los muslos, manos al ancho de los hombros.','Lleva la cadera hacia atrás con las rodillas apenas flexionadas; la barra baja pegada a las piernas hasta media canilla.','Espalda recta siempre; sube empujando la cadera hacia adelante.'],e:'Separar la barra de las piernas o redondear la espalda.'},
+bbDl:{n:'Peso muerto con barra',m:'Glúteos, isquiotibiales, espalda, cuádriceps',h:['glute','ham','low','upback','quad'],a:['dl'],w:2,c:['Barra sobre la mitad del pie, a 2 o 3 cm de las canillas. Tómala justo por fuera de las piernas.','Baja la cadera hasta que las canillas toquen la barra, pecho arriba y espalda recta. Llena de aire el abdomen y apriétalo.','Empuja el suelo con las piernas y sube con la barra pegada al cuerpo hasta quedar de pie. Baja por el mismo camino.'],e:'Redondear la espalda o tirar con los brazos doblados.'},
+floorpress:{n:'Press de pecho en el suelo con mancuernas',m:'Pectoral, tríceps',h:['chest','tri'],a:['floorpress'],w:1,c:['Boca arriba, rodillas flexionadas, una mancuerna en cada mano sobre el pecho.','Baja hasta que la parte alta de los brazos toque el suelo, codos a 45° del tronco.','Empuja hacia arriba y junta levemente las mancuernas.'],e:'Rebotar los codos en el suelo.'},
+floorpressN:{n:'Press en el suelo con agarre neutro',m:'Pectoral, tríceps',h:['chest','tri'],a:['floorpress'],w:1,c:['Igual que el press en el suelo, con las palmas mirándose entre sí.','Codos pegados al tronco al bajar: más trabajo de tríceps y hombros más cómodos.','Pausa de 1 segundo abajo.'],e:'Perder la tensión al apoyar los brazos.'},
+bbFloor:{n:'Press de pecho en el suelo con barra',m:'Pectoral, tríceps',h:['chest','tri'],a:['floorpress',{db:'bar'}],w:2,c:['Sentado en el suelo, rueda la barra sobre los muslos hasta la cadera; acuéstate y súbela hasta el pecho.','Manos algo más abiertas que los hombros; baja hasta que la parte alta de los brazos toque el suelo.','Empuja la barra en línea recta sobre el pecho.'],e:'Rebotar los codos en el suelo.'},
+benchpress:{n:'Press de banca con mancuernas',m:'Pectoral, tríceps, hombros',h:['chest','tri','delt'],a:['benchpress'],w:1,c:['Acostado en el banco, pies firmes en el suelo, escápulas juntas.','Baja las mancuernas a los costados del pecho, codos a 45° del tronco.','Sube sin chocar las mancuernas ni bloquear de golpe los codos.'],e:'Levantar los glúteos del banco.'},
+bbBench:{n:'Press de banca con barra',m:'Pectoral, tríceps, hombros',h:['chest','tri','delt'],a:['benchpress',BENCH_BAR],w:2,c:['Acostado bajo la barra con los ojos justo debajo de ella; pies firmes y escápulas juntas.','Saca la barra de los soportes con los brazos estirados y bájala hasta la parte baja del pecho.','Empuja hacia arriba. Entrenas sin compañero: deja 1 o 2 repeticiones en reserva y usa los topes de seguridad si tu soporte los tiene.'],e:'Levantar los glúteos del banco o rebotar la barra en el pecho.'},
+incline:{n:'Press inclinado con mancuernas',m:'Pectoral superior, hombros',h:['chest','delt'],a:['incline'],w:1,c:['Requiere un banco que se incline: ponlo a 30-45°.','Baja las mancuernas a la altura de la parte alta del pecho.','Empuja en vertical, no hacia la cara.'],e:'Inclinar demasiado el banco: pasa a ser un press de hombros.'},
+fly:{n:'Aperturas en el suelo',m:'Pectoral',h:['chest'],a:['fly'],w:1,c:['Boca arriba, mancuernas sobre el pecho, codos levemente flexionados.','Abre los brazos en arco hasta que los codos rocen el suelo.','Cierra como si abrazaras un árbol. Usa menos peso que en el press.'],e:'Estirar los codos por completo o usar demasiado peso.'},
+flyBench:{n:'Aperturas en banco',m:'Pectoral',h:['chest'],a:['flyBench'],w:1,c:['Acostado en el banco, mancuernas arriba con las palmas enfrentadas.','Abre en arco hasta sentir el pecho estirado, sin bajar más que los hombros.','Codos con una flexión leve y fija todo el recorrido.'],e:'Bajar de más y forzar el hombro.'},
+row1:{n:'Remo a una mano apoyado en silla',m:'Dorsales, espalda media, bíceps',h:['lats','upback','bi'],a:['row1'],w:1,c:['Apoya la mano libre en una silla firme, espalda plana y paralela al suelo.','Lleva la mancuerna hacia la cadera, codo pegado al cuerpo.','Baja estirando todo el brazo. Repeticiones por lado.'],e:'Girar el tronco para subir el peso.'},
+row1b:{n:'Remo a una mano en banco',m:'Dorsales, espalda media, bíceps',h:['lats','upback','bi'],a:['row1b'],w:1,c:['Mano y rodilla del mismo lado sobre el banco, espalda plana.','Tira la mancuerna hacia la cadera, no hacia el hombro.','Pausa arriba y baja en 2 segundos. Repeticiones por lado.'],e:'Tirar con el bíceps en vez de llevar el codo hacia atrás.'},
+dbBent:{n:'Remo inclinado con mancuernas',m:'Dorsales, espalda media, zona lumbar',h:['lats','upback','low'],a:['bent'],w:1,c:['Rodillas levemente flexionadas, tronco inclinado, espalda recta.','Sube ambas mancuernas hacia la cintura.','Mantén el tronco quieto todo el tiempo.'],e:'Redondear la espalda cuando el peso es excesivo.'},
+bbRow:{n:'Remo inclinado con barra',m:'Dorsales, espalda media, zona lumbar',h:['lats','upback','low'],a:['bent',{db:'bar'}],w:2,c:['Levanta la barra del suelo; rodillas levemente flexionadas y tronco inclinado unos 45° con la espalda recta.','Tira la barra hacia el ombligo llevando los codos hacia atrás.','Baja estirando los brazos sin mover el tronco.'],e:'Enderezar el tronco en cada repetición para ayudarse.'},
+dbRowW:{n:'Remo inclinado con codos abiertos',m:'Espalda alta, deltoides posterior',h:['upback','delt'],a:['bent'],w:1,c:['Tronco inclinado, espalda recta, palmas hacia tus pies.','Tira con los codos abiertos hacia los lados, a la altura del pecho.','Junta las escápulas 1 segundo.'],e:'Encoger los hombros hacia las orejas.'},
+pullover:{n:'Pullover en el suelo',m:'Dorsales, pectoral',h:['lats','chest'],a:['pullover'],w:1,c:['Boca arriba, una mancuerna sujeta con ambas manos sobre el pecho.','Llévala en arco por detrás de la cabeza con los codos apenas flexionados.','Vuelve tirando con la espalda. Costillas abajo, sin arquear la zona lumbar.'],e:'Doblar los codos y convertirlo en ejercicio de tríceps.'},
+pulloverBench:{n:'Pullover en banco',m:'Dorsales, pectoral',h:['lats','chest'],a:['pulloverBench'],w:1,c:['Acostado a lo largo del banco, cabeza en el borde.','Baja la mancuerna por detrás de la cabeza hasta sentir el estiramiento en los dorsales.','Vuelve hasta la vertical del pecho.'],e:'Bajar más de lo que permite el hombro.'},
+dbPress:{n:'Press de hombros con mancuernas',m:'Deltoides, tríceps',h:['delt','tri'],a:['press'],w:1,c:['De pie, abdomen y glúteos apretados.','Sube las mancuernas hasta arriba de la cabeza.','Baja hasta la altura de las orejas.'],e:'Arquear la zona lumbar.'},
+pressSeated:{n:'Press de hombros sentado',m:'Deltoides, tríceps',h:['delt','tri'],a:['pressSeated'],w:1,c:['Sentado en el banco (con respaldo vertical si lo tiene), pies firmes.','Empuja las mancuernas hacia arriba sin chocarlas.','Baja controlando en 2 segundos.'],e:'Despegar la espalda del respaldo.'},
+dbLat:{n:'Elevaciones laterales',m:'Deltoides lateral',h:['delt'],a:['lat'],w:1,c:['Codos levemente flexionados, mancuernas a los costados.','Sube hasta la altura de los hombros, como si vertieras una jarra.','Usa poco peso: aquí manda la técnica.'],e:'Balancear el cuerpo para subir el peso.'},
+rearFly:{n:'Pájaros con mancuernas',m:'Deltoides posterior, espalda alta',h:['delt','upback'],a:['rearFly'],w:1,c:['De pie, tronco inclinado casi paralelo al suelo y espalda recta; mancuernas colgando bajo el pecho.','Abre los brazos hacia los lados, codos levemente flexionados, hasta la altura de los hombros.','Baja en 2 segundos. Usa poco peso.'],e:'Tirar con impulso del tronco.'},
+dbCurl:{n:'Curl de bíceps con mancuernas',m:'Bíceps',h:['bi','fore'],a:['curl'],w:1,c:['De pie, palmas hacia adelante.','Sube ambas mancuernas (o alternando) con los codos fijos.','Baja estirando todo el brazo.'],e:'Usar impulso con la espalda.'},
+bbCurl:{n:'Curl de bíceps con barra',m:'Bíceps',h:['bi','fore'],a:['curl',{db:'bar'}],w:2,c:['De pie, barra tomada con las palmas hacia adelante, manos al ancho de los hombros.','Sube la barra flexionando los codos sin moverlos de los costados.','Baja en 2 o 3 segundos hasta estirar los brazos.'],e:'Balancear el tronco para subir la barra.'},
+inclineCurl:{n:'Curl inclinado en banco',m:'Bíceps',h:['bi'],a:['inclineCurl'],w:1,c:['Requiere banco inclinable: respaldo a 60°, brazos colgando detrás del tronco.','Sube sin que los codos se adelanten.','Baja lento hasta estirar por completo.'],e:'Despegar los hombros del respaldo.'},
+dbHammer:{n:'Curl martillo',m:'Bíceps, braquial, antebrazo',h:['bi','fore'],a:['curl'],w:1,c:['Mancuernas con las palmas mirándose entre sí.','Sube sin girar las muñecas.','Controla la bajada.'],e:'Balancear el cuerpo.'},
+dbOH:{n:'Extensión de tríceps sobre la cabeza',m:'Tríceps',h:['tri'],a:['oh'],w:1,c:['Una mancuerna sujeta con ambas manos sobre la cabeza.','Baja por detrás de la cabeza doblando solo los codos.','Estira sin bloquear de golpe.'],e:'Arquear la espalda; aprieta el abdomen.'},
+skull:{n:'Press francés en banco',m:'Tríceps',h:['tri'],a:['skull'],w:1,c:['Acostado, mancuernas arriba con las palmas enfrentadas.','Dobla solo los codos y baja las mancuernas a los lados de la cabeza.','La parte alta de los brazos no se mueve.'],e:'Abrir los codos o mover los hombros.'},
+skullFloor:{n:'Press francés en el suelo',m:'Tríceps',h:['tri'],a:['skullFloor'],w:1,c:['Boca arriba en el suelo, rodillas flexionadas, mancuernas arriba con las palmas enfrentadas.','Dobla solo los codos y baja las mancuernas junto a la cabeza.','La parte alta de los brazos no se mueve.'],e:'Abrir los codos o mover los hombros.'},
+closeFloor:{n:'Press cerrado en el suelo con barra',m:'Tríceps, pectoral',h:['tri','chest'],a:['floorpress',{db:'bar'}],w:2,c:['Igual que el press en el suelo con barra, con las manos al ancho de los hombros.','Codos pegados al tronco al bajar, hasta que los brazos toquen el suelo.','Empuja estirando los codos.'],e:'Abrir los codos hacia afuera.'},
+kickback:{n:'Patada de tríceps',m:'Tríceps',h:['tri'],a:['kickback'],w:1,c:['Tronco inclinado, parte alta de los brazos pegada al tronco y paralela al suelo.','Estira los codos hacia atrás y aprieta 1 segundo.','Solo se mueve el antebrazo.'],e:'Balancear el brazo completo.'},
+calfDb:{n:'Elevación de talones con mancuernas',m:'Pantorrillas',h:['calf'],a:['calfDb'],w:1,c:['De pie en el suelo, una mancuerna en cada mano.','Sube lo más alto posible sobre las puntas y mantén 1 segundo.','Baja lento hasta apoyar los talones.'],e:'Rebotar o subir a medias.'},
+calf1Db:{n:'Elevación de talones a una pierna',m:'Pantorrillas',h:['calf'],a:['calf1Db'],w:1,c:['Mancuerna en la mano del lado que trabaja; la otra mano en la pared para el equilibrio.','Sube al máximo sobre la punta, pausa de 1 segundo y baja lento.','Repeticiones por pierna.'],e:'Doblar la rodilla para ayudarse.'},
+seatedCalf:{n:'Elevación de talones sentado',m:'Pantorrillas (sóleo)',h:['calf'],a:['seatedCalf'],w:1,c:['Sentado en el borde del banco, mancuernas apoyadas sobre los muslos cerca de las rodillas.','Sube los talones lo más alto posible y mantén 1 segundo.','Baja lento.'],e:'Rebotar.'},
+wheel:{n:'Rueda abdominal de rodillas',m:'Abdomen',h:['abs'],a:['wheel'],r:['6-10','8-12','10-15'],c:['De rodillas sobre una colchoneta, rueda bajo los hombros.','Rueda hacia adelante con el abdomen y los glúteos apretados, solo hasta donde mantengas la espalda recta.','Vuelve tirando con el abdomen, no con la cadera.'],e:'Dejar caer la zona lumbar. Si pasa, acorta el recorrido.'},
+dbCrunch:{n:'Abdominal con mancuerna',m:'Abdomen',h:['abs'],a:['crunch'],w:1,r:['10-12','12-15','15-20'],c:['Boca arriba, rodillas flexionadas, mancuerna sujeta sobre el pecho.','Despega los hombros del suelo llevando las costillas hacia la cadera.','Baja lento sin soltar la tensión del abdomen.'],e:'Tirar del cuello hacia adelante.'},
+russian:{n:'Giro ruso con mancuerna',m:'Oblicuos, abdomen',h:['abs'],a:['russian'],w:1,r:['8-10','10-12','12-15'],c:['Sentado, rodillas flexionadas, tronco inclinado hacia atrás con la espalda recta; mancuerna con ambas manos frente al pecho.','Gira el tronco para llevar la mancuerna junto a una cadera y luego a la otra.','Cada lado cuenta 1 repetición. Apoya los talones si pierdes la postura.'],e:'Mover solo los brazos sin girar el tronco.'}
 };
-// Equivalente sin banda elástica de cada ejercicio con banda
-const ALT={gm:'packGm',bandRow:'packRow',bandRowW:'packBentW',bandBent:'packBent',bandPress:'pike',bandLat:'bottleLat',pullapart:'proneW',bandCurl:'packCurl',bandHammer:'bottleHammer',bandOH:'packOH'};
-// o = [sin mancuernas, con mancuernas, con mancuernas y banco]
+// Cada bloque: [grupo, tipo, [base: mancuernas y barra, con banco, con banco y soportes], alternativas siempre disponibles]
 const RUT={
-A:{foco:'Sentadilla, empuje horizontal y remo',s:[['Piernas','main',[['squat'],['goblet']]],['Glúteos','acc',[['bridge','bridge1'],['bridgeDb','rdl'],['thrust','rdl']]],['Pecho','main',[['pushup'],['floorpress'],['benchpress']]],['Espalda','main',[['bandRow'],['row1'],['row1b']]],['Hombros','acc',[['bandPress','bandLat'],['dbPress','dbLat'],['pressSeated','dbLat']]],['Bíceps','acc',[['bandCurl','bandHammer'],['dbCurl','dbHammer'],['inclineCurl','dbHammer']]],['Tríceps','acc',[['bandOH','chairDip'],['dbOH','kickback'],['skull','benchDip']]],['Pantorrillas','calf',[['calf','calf1'],['calfDb','calf1Db']]],['Abdomen','core',[['wheel','legraise']]]]},
-B:{foco:'Estocada, bisagra de cadera y remo inclinado',s:[['Piernas','main',[['lunge'],['lungeDb'],['bulg']]],['Isquiotibiales y glúteos','acc',[['gm','bridge'],['rdl','bridgeDb'],['rdl','thrust']]],['Pecho','main',[['pushupFeet'],['floorpressN'],['incline']]],['Espalda','main',[['bandBent'],['dbBent']]],['Hombros','acc',[['bandLat','bandPress'],['dbLat','dbPress'],['dbLat','pressSeated']]],['Bíceps','acc',[['bandHammer','bandCurl'],['dbHammer','dbCurl'],['dbHammer','inclineCurl']]],['Tríceps','acc',[['diamond','bandOH'],['kickback','dbOH'],['benchDip','skull']]],['Pantorrillas','calf',[['calf1','calf'],['calf1Db','calfDb']]],['Abdomen','core',[['plank','wheel']]]]},
-C:{foco:'Sentadilla sumo, glúteo a una pierna y pecho con pausa',s:[['Piernas','main',[['sumo'],['sumoDb']]],['Glúteos','acc',[['bridge1','gm'],['bridge1'],['bridgeDb']]],['Pecho','main',[['pushupPause'],['fly'],['flyBench']]],['Espalda','main',[['bandRowW'],['pullover'],['pulloverBench']]],['Hombros','acc',[['pullapart']]],['Bíceps','acc',[['bandCurl','bandHammer'],['dbCurl','dbHammer'],['inclineCurl','dbHammer']]],['Tríceps','acc',[['chairDip','diamond'],['chairDip'],['dbOH','kickback']]],['Pantorrillas','calf',[['calf','calf1'],['calfDb','calf1Db']]],['Abdomen','core',[['legraise','plank']]]]}
+A:{foco:'Sentadilla, press de pecho y remo',s:[['Piernas','main',[['dbSquat']],['goblet']],['Glúteos e isquiotibiales','acc',[['bbRdl','bbBridge'],['bbThrust','bbRdl']],['rdl','bridgeDb']],['Pecho','main',[['bbFloor'],['benchpress'],['bbBench']],['floorpress']],['Espalda','main',[['row1'],['row1b']],['dbBent']],['Hombros','acc',[['dbPress','dbLat'],['pressSeated','dbLat']]],['Bíceps','acc',[['bbCurl','dbHammer'],['inclineCurl','dbHammer']],['dbCurl']],['Tríceps','acc',[['dbOH','kickback'],['skull','dbOH']],['skullFloor']],['Pantorrillas','calf',[['calfDb','calf1Db'],['seatedCalf','calf1Db']]],['Abdomen','core',[['wheel','dbCrunch']],['russian']]]},
+B:{foco:'Peso muerto, estocada y remo con barra',s:[['Piernas','main',[['lungeDb'],['bulg']],['goblet']],['Peso muerto','main',[['bbDl']],['bbRdl']],['Pecho','main',[['floorpressN'],['incline']],['bbFloor','floorpress']],['Espalda','main',[['bbRow']],['dbBent']],['Hombros','acc',[['dbLat','dbPress'],['dbLat','pressSeated']]],['Bíceps','acc',[['dbHammer','dbCurl'],['dbHammer','inclineCurl']],['bbCurl']],['Tríceps','acc',[['closeFloor','kickback'],['skull','closeFloor']],['dbOH']],['Pantorrillas','calf',[['calf1Db','calfDb'],['calf1Db','seatedCalf']]],['Abdomen','core',[['dbCrunch','russian']],['wheel']]]},
+C:{foco:'Sentadilla sumo, puente con barra y pullover',s:[['Piernas','main',[['sumoDb']],['goblet','dbSquat']],['Glúteos','acc',[['bbBridge','bridge1Db'],['bbThrust','bridge1Db']],['bridgeDb']],['Pecho','main',[['fly'],['flyBench']],['floorpress']],['Espalda','main',[['pullover'],['pulloverBench']],['dbRowW']],['Hombros','acc',[['rearFly','dbLat']],['dbRowW']],['Bíceps','acc',[['dbCurl','bbCurl'],['inclineCurl','bbCurl']],['dbHammer']],['Tríceps','acc',[['skullFloor','dbOH'],['skull','kickback']]],['Pantorrillas','calf',[['calfDb','calf1Db'],['seatedCalf','calfDb']]],['Abdomen','core',[['russian','wheel']],['dbCrunch']]]}
 };
-// Modalidad por grupo muscular: cada grupo una vez por semana, con más ejercicios y series por grupo
-const RUT_S={
-A:{foco:'Pecho, hombros y tríceps',s:[['Pecho','main',[['pushup'],['floorpress'],['benchpress']]],['Pecho superior','main',[['pushupFeet'],['floorpressN'],['incline']]],['Pecho','acc',[['pushupPause'],['fly'],['flyBench']]],['Hombros','main',[['bandPress'],['dbPress'],['pressSeated']]],['Hombros','acc',[['bandLat'],['dbLat']]],['Tríceps','acc',[['bandOH','chairDip'],['dbOH','kickback'],['skull','benchDip']]],['Tríceps','acc',[['diamond'],['kickback','dbOH'],['benchDip','skull']]]]},
-B:{foco:'Espalda, bíceps y abdomen',s:[['Espalda','main',[['bandRow'],['row1'],['row1b']]],['Espalda','main',[['bandBent'],['dbBent']]],['Espalda alta','acc',[['bandRowW'],['pullover'],['pulloverBench']]],['Deltoides posterior','acc',[['pullapart']]],['Bíceps','acc',[['bandCurl'],['dbCurl'],['inclineCurl']]],['Bíceps','acc',[['bandHammer'],['dbHammer']]],['Abdomen','core',[['wheel','plank']]]]},
-C:{foco:'Piernas, glúteos y abdomen',s:[['Piernas','main',[['squat'],['goblet']]],['Piernas','main',[['lunge'],['lungeDb'],['bulg']]],['Isquiotibiales','acc',[['gm'],['rdl']]],['Glúteos','acc',[['bridge1','bridge'],['bridgeDb'],['thrust']]],['Aductores','acc',[['sumo'],['sumoDb']]],['Pantorrillas','calf',[['calf','calf1'],['calfDb','calf1Db']]],['Abdomen','core',[['legraise','wheel']]]]}
+// Rutina por grupos musculares: A empuje, B tirón, C piernas
+const RUTS={
+A:{foco:'Empuje: pecho, hombros y tríceps',s:[['Pecho','main',[['bbFloor'],['benchpress'],['bbBench']],['floorpress']],['Pecho','main',[['floorpressN'],['incline']],['floorpress']],['Pecho','acc',[['fly'],['flyBench']]],['Hombros','main',[['dbPress'],['pressSeated']]],['Hombros','acc',[['dbLat']]],['Tríceps','acc',[['closeFloor','skullFloor'],['skull','closeFloor']],['dbOH']],['Tríceps','acc',[['dbOH','kickback']]]]},
+B:{foco:'Tirón: espalda, bíceps y abdomen',s:[['Peso muerto','main',[['bbDl']],['bbRdl']],['Espalda','main',[['bbRow']],['dbBent']],['Espalda','main',[['row1'],['row1b']]],['Espalda','acc',[['pullover'],['pulloverBench']],['dbRowW']],['Hombro posterior','acc',[['rearFly']],['dbRowW']],['Bíceps','acc',[['bbCurl','dbCurl'],['inclineCurl','bbCurl']]],['Bíceps','acc',[['dbHammer']]],['Abdomen','core',[['wheel','russian']],['dbCrunch']]]},
+C:{foco:'Piernas: cuádriceps, glúteos, isquiotibiales y pantorrillas',s:[['Piernas','main',[['dbSquat']],['goblet']],['Piernas','main',[['lungeDb'],['bulg']]],['Isquiotibiales','main',[['bbRdl']],['rdl']],['Glúteos','acc',[['bbBridge'],['bbThrust']],['bridgeDb','bridge1Db']],['Aductores','acc',[['sumoDb']]],['Pantorrillas','calf',[['calfDb'],['seatedCalf']]],['Pantorrillas','calf',[['calf1Db']]],['Abdomen','core',[['dbCrunch','russian']],['wheel']]]}
 };
+const ROUT=()=>state.mode==='split'?RUTS:RUT;
+const SPLITN={A:'Empuje',B:'Tirón',C:'Piernas'};
+const tname=t=>t==='R'?'Remo':t==='X'?'Descanso':state.mode==='split'?SPLITN[t]:'Fuerza '+t;
+const tshort=t=>t==='R'?'Remo':t==='X'?'Libre':state.mode==='split'?SPLITN[t].slice(0,3):t;
 const FASES=[null,{n:'Base',d:'Series más largas con peso moderado. Termina cada serie sintiendo que podrías hacer 2 o 3 repeticiones más.'},{n:'Carga',d:'Más peso y menos repeticiones en los ejercicios principales. Termina cada serie con 1 o 2 repeticiones en reserva.'},{n:'Descarga',d:'Semana liviana para recuperar: 2 series por ejercicio con el mismo peso, lejos del fallo.'}];
 const BW=8;
-const TYPES={A:'Fuerza A',B:'Fuerza B',C:'Fuerza C',R:'Remo',X:'Descanso'};
-const TYPES_S={A:'A · Pecho, hombros, tríceps',B:'B · Espalda, bíceps',C:'C · Piernas, glúteos'};
+const TYPES={A:'',B:'',C:'',R:'',X:''};
 const DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],DS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 
 /* ===== Utilidades ===== */
@@ -382,12 +428,13 @@ const wd=s=>(parse(s).getDay()+6)%7;
 const monday=s=>addDays(s,-wd(s));
 const fdate=s=>{const d=parse(s);return d.getDate()+' '+MS[d.getMonth()];};
 const num=v=>String(v).replace('.',',');
+const kgv=v=>{const n=+String(v==null?'':v).replace(',','.');return isFinite(n)?n:0;},r5=x=>Math.round(x*2)/2;
 const TODAY=iso(new Date());
 
 /* ===== Estado y guardado ===== */
 const KEY='plan-fuerza-remo-v1';
-function defaults(){return {v:1,ts:0,equip:{db:false,bench:false,band:true},sched:['A','R','B','X','C','R','X'],start:monday(TODAY),pick:{},log:{},body:[]};}
-function merge(r){const d=defaults();if(!r||typeof r!=='object')return d;const s=Object.assign(d,r);s.equip=Object.assign({db:false,bench:false,band:true},r.equip||{});
+function defaults(){return {v:1,ts:0,equip:{bench:false,rack:false},cap:{bar:50,db:25},mode:'fb',first:'auto',sched:['A','R','B','X','C','R','X'],start:monday(TODAY),pick:{},log:{},body:[]};}
+function merge(r){const d=defaults();if(!r||typeof r!=='object')return d;const s=Object.assign(d,r);s.equip={bench:!!(r.equip&&r.equip.bench),rack:!!(r.equip&&r.equip.bench&&r.equip.rack)};s.cap=Object.assign({bar:50,db:25},r.cap||{});if(s.mode!=='split')s.mode='fb';if(!['auto','db','bar'].includes(s.first))s.first='auto';
   if(!Array.isArray(s.sched)||s.sched.length!==7)s.sched=defaults().sched;if(!Array.isArray(s.body))s.body=[];if(!s.log||typeof s.log!=='object')s.log={};if(!s.pick)s.pick={};return s;}
 let state;try{state=merge(JSON.parse(localStorage.getItem(KEY)));}catch(e){state=defaults();}
 let db=null,dirty=false,saving=false,saveT=null;
@@ -411,59 +458,69 @@ async function initDb(){
 const STANDALONE=!window.claude;
 /* ===== Lógica del plan ===== */
 let sel=TODAY,rtab='A';const open=new Set();
-const split=()=>state.mode==='split',rut=()=>split()?RUT_S:RUT,pk=(r,i)=>(split()?'s':'')+r+i,tname=k=>(split()&&TYPES_S[k])||TYPES[k];
 const weekOf=d=>Math.round((parse(monday(d))-parse(state.start))/6048e5)+1;
 const blockOf=w=>Math.floor((Math.max(w,1)-1)/BW)+1,wbOf=w=>((Math.max(w,1)-1)%BW)+1;
 const phaseOf=w=>{const k=wbOf(w);return k<=3?1:k<=7?2:3;};
 function presc(w,kind,ex){const p=phaseOf(w),q=p===3?2:p;let s,r,t;
-  if(kind==='main')[s,r,t]=(split()?[[4,'8-12',90],[4,'6-10',120]]:[[3,'12-15',60],[4,'8-12',90]])[q-1];
+  if(kind==='main')[s,r,t]=[[3,'12-15',60],[4,'8-12',90]][q-1];
   else if(kind==='calf')[s,r,t]=[3,'15-20',45];
   else if(kind==='core'){s=3;r=ex.r[q-1];t=45;}
-  else [s,r,t]=(split()?[[3,'10-15',60],[3,'8-12',75]]:[[3,'12-15',60],[3,'10-15',60]])[q-1];
+  else [s,r,t]=[[3,'12-15',60],[3,'10-15',60]][q-1];
   if(p===3||w<=1)s=2;return {sets:s,reps:r,rest:t};}
 const typeOf=d=>(state.log[d]&&state.log[d].type)||state.sched[wd(d)];
-const noBand=o=>[...new Set(o.map(x=>ALT[x]||x))];
-function tiers(o){const e=state.equip;return [e.band===false?noBand(o[0]):o[0],e.db?o[1]:null,e.db&&e.bench?o[2]:null].filter(Boolean);}
-// Las variantes sin banda siempre se ofrecen en "Cambiar variante", aunque haya bandas
-function avail(o){return [...new Set(tiers(o).flat().concat(noBand(o[0])))];}
-const harder=()=>state.equip.band===false?'una mochila con más peso':'una banda más dura o una mochila con peso';
-function chosen(r,i,b){const o=rut()[r].s[i][2],t=tiers(o),top=t[t.length-1],p=state.pick[pk(r,i)];
-  if(p&&p.b===b&&avail(o).includes(p.id))return p.id;return top[(b-1)%top.length];}
+function tiers(o){const e=state.equip;return [o[0],e.bench?o[1]:null,e.bench&&e.rack?o[2]:null].filter(Boolean);}
+const slotOf=(r,i)=>ROUT()[r].s[i],pkey=(r,i)=>(state.mode==='split'?'S':'')+r+i;
+function avail(slot){return [...new Set(tiers(slot[2]).flat().concat(slot[3]||[]))].filter(id=>EX[id]);}
+function chosen(r,i,b){const slot=slotOf(r,i),t=tiers(slot[2]),top=t[t.length-1],p=state.pick[pkey(r,i)];
+  if(p&&p.b===b&&avail(slot).includes(p.id))return p.id;return top[(b-1)%top.length];}
 function entry(d,create){if(!state.log[d]&&create)state.log[d]={type:typeOf(d),ex:{}};const e=state.log[d];if(e&&!e.ex)e.ex={};return e;}
 function histOf(id,before,n){const out=[];for(const d of Object.keys(state.log).filter(d=>d<before).sort().reverse()){const x=state.log[d].ex&&state.log[d].ex[id];if(x&&x.some(q=>q&&q.ok)){out.push({d,s:x.filter(q=>q&&q.ok)});if(out.length>=n)break;}}return out;}
 function lastOf(id,before){return histOf(id,before,1)[0]||null;}
 // Objetivo del día: doble progresión (primero repeticiones, después peso)
 function target(id,ex,kind,rx,w,d){const h=histOf(id,d,3),m=rx.reps.split('-').map(Number),mn=m[0],mx=m[m.length-1],un=ex.u?' segundos':' repeticiones';
-  if(!h.length)return {t:ex.w?`Primera vez: elige un peso con el que llegues a ${mn} repeticiones con esfuerzo, sin fallar.`:`Primera vez: busca llegar a ${mn}${un} por serie con buena técnica.`};
-  const reps=h[0].s.map(x=>+x.r||0),kg=Math.max(0,...h[0].s.map(x=>+String(x.kg||0).replace(',','.')||0));
-  const score=e=>e.s.reduce((a,x)=>a+(+String(x.kg||0).replace(',','.')||0)*1000+(+x.r||0),0)/e.s.length;
+  const cap=ex.w===2?+state.cap.bar||50:+state.cap.db||25;
+  if(!h.length)return {t:ex.w?`Primera vez: elige un peso${ex.w===2?' (contando la barra)':' por mancuerna'} con el que llegues a ${mn} repeticiones con esfuerzo, sin fallar.`:`Primera vez: busca llegar a ${mn}${un} por serie con buena técnica.`};
+  const reps=h[0].s.map(x=>+x.r||0),kg=Math.max(0,...h[0].s.map(x=>kgv(x.kg)));
+  const score=e=>e.s.reduce((a,x)=>a+kgv(x.kg)*1000+(+x.r||0),0)/e.s.length;
   const stall=h.length===3&&score(h[0])<=score(h[2])?' Llevas 3 sesiones sin avanzar en este ejercicio: prueba otra variante con el botón de abajo y revisa descanso y alimentación.':'';
   if(phaseOf(w)===3)return {t:`Descarga: repite ${ex.w&&kg?num(kg)+' kg':'lo de la última vez'} con 2 series cómodas.`,kg:kg||''};
-  if(ex.w&&kg){if(reps.every(r=>r>=mx)){const nk=kg+(kind==='main'?2:1);return {t:`Completaste el rango con ${num(kg)} kg. Hoy sube a ${num(nk)} kg y apunta a ${mn} repeticiones.`,kg:nk};}
-    if(reps.some(r=>r<mn-2))return {t:`${num(kg)} kg quedó pesado para este rango. Baja 1 o 2 kg y busca ${mn} repeticiones limpias.`+stall,kg:Math.max(1,kg-(kind==='main'?2:1))};
+  if(ex.w&&kg){if(reps.every(r=>r>=mx)&&kg+1>cap){const top=mx+5;return reps.every(r=>r>=top)?{t:`Estás en el tope de tu equipo (${num(cap)} kg) y ya llegas a ${top} repeticiones. Sigue con ${num(kg)} kg, baja en 3 segundos y haz 1 segundo de pausa abajo.`,kg}:{t:`Estás en el tope de tu equipo (${num(cap)} kg). En vez de subir peso, suma repeticiones hasta ${top} por serie.`,kg};}
+    if(reps.every(r=>r>=mx)){const nk=r5(Math.min(cap,kg+(kind==='main'?2:1)));return {t:`Completaste el rango con ${num(kg)} kg. Hoy sube a ${num(nk)} kg y apunta a ${mn} repeticiones.`,kg:nk};}
+    if(reps.some(r=>r<mn-2))return {t:`${num(kg)} kg quedó pesado para este rango. Baja 1 o 2 kg y busca ${mn} repeticiones limpias.`+stall,kg:r5(Math.max(1,kg-(kind==='main'?2:1)))};
     return {t:`Repite ${num(kg)} kg y suma al menos 1 repetición a alguna serie (rango ${rx.reps}).`+stall,kg};}
-  if(reps.every(r=>r>=mx))return {t:ex.u?`Ya dominas ${mx} segundos: súmale 10 segundos o levanta un pie.`:`Ya dominas el rango. Hazlo más difícil: bajada en 3 segundos, pausa, ${harder()}.`+stall};
+  if(reps.every(r=>r>=mx))return {t:`Ya dominas el rango. Hazlo más difícil: baja en 3 segundos y sostén 1 segundo en el punto más lejano.`+stall};
   return {t:`Suma al menos 1${ex.u?'0 segundos':' repetición'} respecto a la última vez (rango ${rx.reps}${ex.u?' s':''}).`+stall};}
 /* ===== Vistas ===== */
 function weekStrip(){const m=monday(sel);let h='<div class="week">';
   for(let i=0;i<7;i++){const d=addDays(m,i),t=typeOf(d),c=t==='R'?'R':t==='X'?'X':'F',done=state.log[d]&&state.log[d].done;
-    h+=`<button type="button" class="day ${c}${d===sel?' sel':''}${d===TODAY?' today':''}${done?' done':''}" data-act="day" data-d="${d}" aria-label="${DN[i]} ${fdate(d)}: ${tname(t)}${done?', hecho':''}"><span class="dn">${DS[i]} ${parse(d).getDate()}</span><span class="dt">${t==='X'?'Libre':t==='R'?'Remo':t}</span><span class="st">${done?'Hecho':t==='X'?'·':d<TODAY?'Sin registro':'Pendiente'}</span></button>`;}
+    h+=`<button type="button" class="day ${c}${d===sel?' sel':''}${d===TODAY?' today':''}${done?' done':''}" data-act="day" data-d="${d}" aria-label="${DN[i]} ${fdate(d)}: ${tname(t)}${done?', hecho':''}"><span class="dn">${DS[i]} ${parse(d).getDate()}</span><span class="dt">${tshort(t)}</span><span class="st">${done?'Hecho':t==='X'?'·':d<TODAY?'Sin registro':'Pendiente'}</span></button>`;}
   return h+'</div>';}
 
-function exCard(r,i,d,w){const slot=rut()[r].s[i],bk=blockOf(w),id=chosen(r,i,bk),ex=EX[id],rx=presc(w,slot[1],ex),key=(d?'s':'r')+r+i,isOpen=open.has(key);
+/* orden por implemento: mancuernas y barra no se mezclan, para no mover discos a cada rato */
+const GRP={db:'Mancuernas',bar:'Barra olímpica',bw:'Sin peso'};
+function grpOf(r,i,w){const ex=EX[chosen(r,i,blockOf(w))];return ex.w===1?'db':ex.w===2?'bar':'bw';}
+function exOrder(r,w){const n=ROUT()[r].s.length,g=[];for(let i=0;i<n;i++)g.push(grpOf(r,i,w));
+  let f=state.first;if(f==='auto'){f=g.find(x=>x==='db'||x==='bar')||'db';}
+  const rank={db:f==='db'?0:1,bar:f==='db'?1:0,bw:2};
+  return g.map((x,i)=>i).sort((a,b)=>rank[g[a]]-rank[g[b]]||a-b).map(i=>({i,g:g[i]}));}
+function exList(r,d,w){const o=exOrder(r,w),kinds=new Set(o.map(x=>x.g)),multi=[...kinds].filter(x=>x!=='bw').length>1;let h='',last='',n=0;
+  o.forEach((x,k)=>{if(multi&&x.g!==last){h+=`<p class="grp"><b>${GRP[x.g]}</b>${last&&last!=='bw'&&x.g!=='bw'?'<span> · cambia los discos de lugar antes de seguir</span>':''}</p>`;}
+    last=x.g;h+=exCard(r,x.i,d,w,k);});
+  return h;}
+function exCard(r,i,d,w,pos){const slot=slotOf(r,i),bk=blockOf(w),id=chosen(r,i,bk),ex=EX[id],rx=presc(w,slot[1],ex),key=(d?'s':'r')+r+i,isOpen=open.has(key);
   const e=d?entry(d,false):null,sets=(e&&e.ex[id])||[],nd=sets.slice(0,rx.sets).filter(x=>x&&x.ok).length,u=ex.u||'reps';
-  let h=`<article class="ex${d&&nd>=rx.sets?' complete':''}"><button type="button" class="ex-h" data-act="tog" data-k="${key}" aria-expanded="${isOpen}"><span class="num">${i+1}</span><span class="ti"><b>${esc(ex.n)}</b><small>${esc(slot[0])} · ${esc(ex.m)}</small></span><span class="rx">${rx.sets} × ${rx.reps}${ex.u?' s':''}<small>${d?nd+' de '+rx.sets+' series · ':''}pausa ${rx.rest} s</small></span></button>`;
+  let h=`<article class="ex${d&&nd>=rx.sets?' complete':''}"><button type="button" class="ex-h" data-act="tog" data-k="${key}" aria-expanded="${isOpen}"><span class="num">${(pos==null?i:pos)+1}</span><span class="ti"><b>${esc(ex.n)}</b><small>${esc(slot[0])} · ${esc(ex.m)}</small></span><span class="rx">${rx.sets} × ${rx.reps}${ex.u?' s':''}<small>${d?nd+' de '+rx.sets+' series · ':''}pausa ${rx.rest} s</small></span></button>`;
   if(!isOpen)return h+'</article>';
   const q=encodeURIComponent('cómo hacer '+ex.n+' técnica correcta');
-  h+=`<div class="ex-b"><div class="figbox"><svg class="anim" viewBox="0 0 200 150" role="img" aria-label="Animación de ${esc(ex.n)}" data-a="${id}"></svg><a class="vid" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Ver videos del ejercicio en YouTube</a></div>
+  h+=`<div class="ex-b"><div class="figbox"><svg class="anim" viewBox="0 0 200 152" role="img" aria-label="Animación de ${esc(ex.n)}" data-a="${id}"></svg><a class="vid" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Ver videos del ejercicio en YouTube</a></div>
   <div class="info"><ul class="cues">${ex.c.map(c=>'<li>'+esc(c)+'</li>').join('')}</ul><p class="err"><b>Error común:</b> ${esc(ex.e)}</p>
-  ${ex.w?'<p class="small muted">Elige un peso con el que llegues al rango indicado sin perder la técnica. Cuando completes el máximo de repeticiones en todas las series, sube el peso.</p>':slot[1]==='core'?'':'<p class="small muted">Cuando superes el rango, hazlo más difícil: baja en 3 segundos, agrega una pausa, usa '+harder()+'.</p>'}
-  ${avail(slot[2]).length>1?`<div><button type="button" class="btn sm" data-act="swap" data-r="${r}" data-i="${i}" data-b="${bk}">Cambiar variante</button></div>`:''}</div>`;
+  ${ex.w?`<p class="small muted">${ex.w===2?'Anota el peso total, con la barra incluida.':'Anota el peso de cada mancuerna.'} Elige un peso con el que llegues al rango indicado sin perder la técnica; cuando completes el máximo de repeticiones en todas las series, sube el peso.</p>`:''}<p class="small muted"><span class="key hl"></span> Músculo que trabaja</p>
+  ${avail(slot).length>1?`<div><button type="button" class="btn sm" data-act="swap" data-r="${r}" data-i="${i}" data-b="${bk}">Cambiar variante</button></div>`:''}</div>`;
   if(d){const last=lastOf(id,d),tg=target(id,ex,slot[1],rx,w,d);
     h+='<div class="sets"><p class="small note"><b>Objetivo de hoy:</b> '+esc(tg.t)+'</p>';
     if(last)h+=`<p class="small muted">Última vez (${fdate(last.d)}): ${last.s.filter(x=>x&&x.ok).map(x=>(ex.w&&x.kg?num(x.kg)+' kg × ':'')+(x.r||'?')).join(' · ')}${ex.u?' s':ex.w?'':' reps'}</p>`;
     for(let j=0;j<rx.sets;j++){const s=sets[j]||{},ls=last&&last.s[j]||{};
-      h+=`<div class="set${ex.w?'':' nokg'}"><span>Serie ${j+1}</span>${ex.w?`<label class="in"><input type="number" inputmode="decimal" min="0" step="0.5" id="kg-${id}-${j}" aria-label="Kilos serie ${j+1}" data-f="kg" data-ex="${id}" data-j="${j}" value="${esc(s.kg)}" placeholder="${esc(tg.kg||ls.kg||'')}"><i>kg</i></label>`:''}<label class="in"><input type="number" inputmode="numeric" min="0" id="r-${id}-${j}" aria-label="${ex.u?'Segundos':'Repeticiones'} serie ${j+1}" data-f="r" data-ex="${id}" data-j="${j}" value="${esc(s.r)}" placeholder="${esc(rx.reps)}"><i>${u}</i></label><button type="button" class="chk" data-act="done" data-ex="${id}" data-j="${j}" data-rest="${rx.rest}" data-n="${rx.sets}" aria-pressed="${!!s.ok}">${s.ok?'Hecha':'Marcar'}</button></div>`;}
+      h+=`<div class="set${ex.w?'':' nokg'}"><span>Serie ${j+1}</span>${ex.w?`<label class="in"><input type="text" inputmode="decimal" autocomplete="off" pattern="[0-9]*[.,]?[0-9]*" id="kg-${id}-${j}" aria-label="Kilos serie ${j+1}${ex.w===1?', por mancuerna':''}" data-f="kg" data-ex="${id}" data-j="${j}" value="${esc(num(s.kg==null?'':s.kg))}" placeholder="${esc(num(tg.kg||ls.kg||''))}"><i>${ex.w===1?'kg c/u':'kg'}</i></label>`:''}<label class="in"><input type="number" inputmode="numeric" min="0" id="r-${id}-${j}" aria-label="${ex.u?'Segundos':'Repeticiones'} serie ${j+1}" data-f="r" data-ex="${id}" data-j="${j}" value="${esc(s.r)}" placeholder="${esc(rx.reps)}"><i>${u}</i></label><button type="button" class="chk" data-act="done" data-ex="${id}" data-j="${j}" data-rest="${rx.rest}" data-n="${rx.sets}" aria-pressed="${!!s.ok}">${s.ok?'Hecha':'Marcar'}</button></div>`;}
     h+='</div>';}
   return h+'</div></article>';}
 
@@ -477,34 +534,44 @@ function viewHoy(){const t=typeOf(sel),w=weekOf(sel),e=state.log[sel],done=e&&e.
     <h3>1.000 remadas a ritmo constante, 30 a 35 minutos</h3>
     <ul class="cues"><li>Los primeros 3 minutos suaves para entrar en calor.</li><li>Orden del movimiento: empujan las piernas, luego se inclina el tronco, al final tiran los brazos. La vuelta es al revés.</li><li>Ritmo en el que puedas hablar con frases cortas. Espalda larga, sin encorvarte al final de la remada.</li></ul>
     <div class="form"><label>Remadas<input class="fi" type="number" inputmode="numeric" id="row-s" data-f="row-s" value="${esc(rw.s==null?1000:rw.s)}"></label><label>Minutos<input class="fi" type="number" inputmode="numeric" id="row-m" data-f="row-m" value="${esc(rw.m)}" placeholder="32"></label><label>Calorías quemadas (kcal)<input class="fi" type="number" inputmode="numeric" id="row-k" data-f="row-k" value="${esc(rw.k)}"></label><button type="button" class="btn pri" data-act="finish">${done?'Desmarcar sesión':'Marcar sesión hecha'}</button></div><p class="small muted">Anota las calorías que marca tu máquina al terminar. ${rowWeek(sel)}</p></section>`;}
-  const R=rut()[t],p=phaseOf(w),bk=blockOf(w),wb=wbOf(w);
-  h+=`<section class="card"><div class="rowf sp"><div class="rowf"><span class="pill F">Fuerza ${t}</span>${done?'<span class="pill ok">Hecha</span>':''}</div><span class="muted small">Ciclo ${bk} · semana ${wb} de ${BW} · ${FASES[p].n}</span></div><h3>${R.foco}</h3><p class="small">${FASES[p].d}${w<=1?' Esta primera semana son solo 2 series por ejercicio.':''}${bk>1&&wb===1?' Empieza un ciclo nuevo: los ejercicios accesorios rotaron; piernas, pecho y espalda se mantienen para que sigas subiendo carga.':''}</p>
-  <p class="small muted"><b>Calentamiento, 5 minutos:</b> 20 círculos de brazos, 15 sentadillas sin peso, 10 flexiones fáciles, 10 bisagras de cadera y 20 segundos de plancha. Toca cada ejercicio para ver la animación y registrar tus series.</p></section>`;
-  for(let k=0;k<R.s.length;k++)h+=exCard(t,k,sel,w);
+  const R=ROUT()[t],p=phaseOf(w),bk=blockOf(w),wb=wbOf(w);
+  h+=`<section class="card"><div class="rowf sp"><div class="rowf"><span class="pill F">${tname(t)}</span>${done?'<span class="pill ok">Hecha</span>':''}</div><span class="muted small">Ciclo ${bk} · semana ${wb} de ${BW} · ${FASES[p].n}</span></div><h3>${R.foco}</h3><p class="small">${FASES[p].d}${w<=1?' Esta primera semana son solo 2 series por ejercicio.':''}${bk>1&&wb===1?' Empieza un ciclo nuevo: los ejercicios accesorios rotaron; los principales se mantienen para que sigas subiendo carga.':''}</p>
+  <p class="small muted"><b>Calentamiento, 8 minutos:</b> 5 minutos de remo suave y luego 1 serie de 10 repeticiones con la mitad del peso en los 2 primeros ejercicios. Toca cada ejercicio para ver la animación y registrar tus series.</p></section>`;
+  h+=exList(t,sel,w);
   return h+`<div class="rowf"><button type="button" class="btn pri" data-act="finish">${done?'Desmarcar sesión':'Marcar sesión hecha'}</button><span class="small muted">Al terminar, estira 5 minutos pecho, cadera y parte posterior de las piernas.</span></div>`;}
 
-function modeBox(){const sp=split();return `<section class="card"><h3>Modalidad de fuerza e hipertrofia</h3><div class="form"><label>Cómo se reparten los 3 días<select id="mode" data-f="mode"><option value="full"${sp?'':' selected'}>Cuerpo completo</option><option value="split"${sp?' selected':''}>Por grupo muscular</option></select></label></div><p class="small muted">${sp?'Cada día se concentra en un grupo: A pecho, hombros y tríceps; B espalda, bíceps y abdomen; C piernas, glúteos y abdomen. Son más ejercicios y series por grupo, con más carga y pausas más largas en los principales (4 series de 6 a 12 repeticiones). Cada grupo se entrena una vez por semana, así que no faltes a ninguna de las tres sesiones.':'Las rutinas A, B y C trabajan todo el cuerpo, de modo que cada músculo recibe estímulo tres veces por semana. Es la opción más segura si a veces te saltas un día.'} Tus registros se conservan al cambiar de modalidad.</p></section>`;}
-function equipBox(){const e=state.equip;return `<section class="card"><h3>Equipamiento disponible</h3><p class="small muted">La base usa peso corporal, bandas elásticas y rueda abdominal. Si no tienes bandas, desactívalas: esos ejercicios se reemplazan por variantes con mochila cargada, botellas de agua o solo peso corporal. Al activar mancuernas o banco, las rutinas cambian a las variantes con ese equipo.</p><div class="rowf"><label class="tog"><input type="checkbox" id="eq-band" data-f="eq-band" ${e.band!==false?'checked':''}>Bandas elásticas</label><label class="tog"><input type="checkbox" id="eq-db" data-f="eq-db" ${e.db?'checked':''}>Mancuernas</label><label class="tog"><input type="checkbox" id="eq-bench" data-f="eq-bench" ${e.bench?'checked':''} ${e.db?'':'disabled'}>Banco de ejercicios</label></div>${e.db?'':'<p class="small muted">El banco se usa junto con las mancuernas. Para comprar: un par ajustable que llegue a unos 20 kg por mano cubre todo el programa.</p>'}</section>`;}
+function equipBox(){const e=state.equip,c=state.cap;return `<section class="card"><h3>Equipamiento disponible</h3><p class="small muted">La base usa tus mancuernas, la barra y la rueda abdominal. Al activar el banco, las rutinas cambian a las variantes con banco. El press de banca con barra se activa solo con soportes, porque sin ellos no tienes dónde dejar la barra si fallas una repetición.</p>
+  <div class="rowf"><label class="tog"><input type="checkbox" id="eq-bench" data-f="eq-bench" ${e.bench?'checked':''}>Banco de ejercicios</label><label class="tog"><input type="checkbox" id="eq-rack" data-f="eq-rack" ${e.rack?'checked':''} ${e.bench?'':'disabled'}>Soportes para la barra</label></div>
+  <p class="small" style="margin-top:12px"><b>Tope de carga de tu set.</b> Cuando un ejercicio llegue a este peso, la progresión sigue con más repeticiones en vez de más kilos.</p>
+  <div class="rowf"><label class="tog">Barra, total<input class="fi" style="width:72px;margin-left:8px" type="text" inputmode="decimal" autocomplete="off" id="cap-bar" data-f="cap" data-k="bar" value="${esc(num(c.bar))}"> kg</label><label class="tog">Cada mancuerna<input class="fi" style="width:72px;margin-left:8px" type="text" inputmode="decimal" autocomplete="off" id="cap-db" data-f="cap" data-k="db" value="${esc(num(c.db))}"> kg</label></div>
+  <p class="small" style="margin-top:12px"><b>Orden de las rutinas.</b> Los ejercicios con mancuernas y con barra van en bloques separados, para que muevas los discos una sola vez. Elige con cuál empezar.</p>
+  <div class="rowf">${[['auto','Automático'],['db','Mancuernas primero'],['bar','Barra primero']].map(([v,t])=>`<label class="tog"><input type="radio" name="first" data-f="first" value="${v}" ${state.first===v?'checked':''}>${t}</label>`).join('')}</div></section>`;}
+
+function modeBox(){const m=state.mode;return `<section class="card"><h3>Tipo de rutina</h3><div class="rowf"><label class="tog"><input type="radio" name="mode" data-f="mode" value="fb" ${m==='fb'?'checked':''}>Full body (recomendada)</label><label class="tog"><input type="radio" name="mode" data-f="mode" value="split" ${m==='split'?'checked':''}>Por grupos musculares</label></div>
+  <ol class="obs"><li><b>Con 3 días de fuerza, full body es lo más eficiente.</b> Cada músculo recibe estímulo 3 veces por semana. Entrenar un músculo al menos 2 veces por semana da más crecimiento que hacerlo 1 sola vez.</li>
+  <li><b>Por grupos musculares</b> reparte la semana en empuje (pecho, hombros y tríceps), tirón (espalda y bíceps) y piernas. Con 3 días, cada músculo se entrena 1 vez por semana con más series seguidas, y la fatiga se acumula más en cada sesión.</li>
+  <li><b>Si el volumen semanal es el mismo, ambas dan resultados parecidos.</b> Elige por preferencia: full body si quieres sesiones variadas, por grupos si prefieres enfocarte en una zona por día.</li></ol>
+  <p class="small muted">Tus registros se conservan al cambiar de tipo de rutina. Los días A, B y C de tu semana pasan a ser ${m==='split'?'empuje, tirón y piernas':'Fuerza A, B y C'}.</p></section>`;}
 
 function viewPlan(){const w=weekOf(TODAY),s=state.sched,nF=s.filter(x=>'ABC'.includes(x)).length,nR=s.filter(x=>x==='R').length,nX=s.filter(x=>x==='X').length;
   const consec=s.some((x,i)=>'ABC'.includes(x)&&'ABC'.includes(s[(i+1)%7])),miss=['A','B','C'].filter(x=>!s.includes(x));
   let h=`<section class="card"><h2>Tu semana</h2><div class="sched">${DN.map((n,i)=>`<label>${n}<select id="sch-${i}" data-f="sched" data-i="${i}">${Object.keys(TYPES).map(k=>`<option value="${k}"${s[i]===k?' selected':''}>${tname(k)}</option>`).join('')}</select></label>`).join('')}</div>
   <p class="small">${nF} días de fuerza · ${nR} de solo remo · ${nX} de descanso</p>
-  ${consec&&!split()?'<p class="small warnbox">Tienes dos días de fuerza seguidos. Como cada rutina trabaja todo el cuerpo, deja al menos un día entre ellas.</p>':''}${nF<3?'<p class="small warnbox">El plan está pensado para un mínimo de 3 días de fuerza a la semana.</p>':''}${miss.length&&nF>=3?`<p class="small warnbox">Falta asignar la rutina ${miss.join(' y ')}.</p>`:''}</section>`+modeBox()+equipBox();
+  ${consec&&state.mode==='fb'?'<p class="small warnbox">Tienes dos días de fuerza seguidos. Como cada rutina trabaja todo el cuerpo, deja al menos un día entre ellas.</p>':''}${nF<3?'<p class="small warnbox">El plan está pensado para un mínimo de 3 días de fuerza a la semana.</p>':''}${miss.length&&nF>=3?`<p class="small warnbox">Falta asignar la rutina ${miss.join(' y ')}.</p>`:''}</section>`+modeBox()+equipBox();
   const bk=blockOf(w),wb=wbOf(w);
   h+=`<section class="card"><div class="rowf sp"><h2>Ciclo ${bk} · semana ${wb} de ${BW}</h2><div class="rowf"><button type="button" class="btn sm" data-act="wk" data-n="-1" aria-label="Retroceder una semana">−</button><span>Semana</span><button type="button" class="btn sm" data-act="wk" data-n="1" aria-label="Avanzar una semana">+</button><button type="button" class="btn sm" data-act="wk0">Volver al ciclo 1</button></div></div>
   <p class="small">El plan no termina: se repite en ciclos de ${BW} semanas y cada ciclo parte desde las cargas que alcanzaste en el anterior.</p>
   <div class="tw"><table><thead><tr><th>Semana del ciclo</th><th>Fase</th><th>Principales</th><th>Accesorios</th><th>Pausa</th></tr></thead><tbody>`;
   for(let k=1;k<=BW;k++){const kk=(bk-1)*BW+k,m=presc(kk,'main'),a=presc(kk,'acc');h+=`<tr class="${k===wb?'cur':''}"><td>${k}</td><td>${FASES[phaseOf(k)].n}</td><td>${m.sets} × ${m.reps}</td><td>${a.sets} × ${a.reps}</td><td>${m.rest} / ${a.rest} s</td></tr>`;}
-  h+=`</tbody></table></div><p class="small muted">${split()?'Principales: los primeros ejercicios de pecho, hombros, espalda y piernas. Accesorios: el resto.':'Principales: piernas, pecho y espalda. Accesorios: glúteos, hombros, bíceps y tríceps.'} Pantorrillas y abdomen tienen su propio rango. Los días de remo se mantienen iguales: 1.000 remadas.</p></section>
-  <section class="card"><h3>Cómo sube la carga</h3><ol class="obs"><li><b>Primero repeticiones, después peso.</b> Cada ejercicio tiene un rango (por ejemplo 8-12). Mantén el peso hasta lograr el máximo del rango en todas las series; entonces sube 1 a 2 kg y vuelve al mínimo.</li><li><b>La página lo calcula por ti.</b> Al abrir un ejercicio en la sesión verás el objetivo de hoy según lo que registraste la última vez, y el peso sugerido aparece en gris en la casilla de kilos.</li><li><b>Sin mancuernas</b> la progresión es la misma, pero en vez de kilos cambias la dificultad: bajada en 3 segundos, pausa, banda más dura o mochila con peso.</li><li><b>Descarga cada ${BW} semanas.</b> Una semana liviana permite recuperar articulaciones y partir el ciclo siguiente con más fuerza.</li></ol></section>
-  <section class="card"><h3>Cambio de ejercicios</h3><ol class="obs"><li><b>Sorprender al músculo no hace crecer más.</b> Lo que produce el aumento de masa es la sobrecarga progresiva: hacer un poco más de peso o repeticiones en los mismos ejercicios. Cambiarlos muy seguido impide medir si avanzas.</li><li><b>Variar con moderación sí ayuda</b> a trabajar el músculo desde otros ángulos, descansar las articulaciones y no aburrirse. Por eso en cada ciclo nuevo rotan solos los accesorios (glúteos, hombros, bíceps, tríceps, pantorrillas y abdomen).</li><li><b>Piernas, pecho y espalda se mantienen</b> entre ciclos, porque son los ejercicios donde más conviene seguir la carga en el tiempo.</li><li><b>Cambio por estancamiento.</b> Si pasas 3 sesiones sin avanzar en un ejercicio, la página te lo avisa y puedes cambiarlo con el botón "Cambiar variante". Ese cambio dura hasta el fin del ciclo.</li></ol></section>`;
+  h+=`</tbody></table></div><p class="small muted">Principales: piernas, peso muerto, pecho, espalda${state.mode==='split'?' y press de hombros':''}. Accesorios: el resto. Pantorrillas y abdomen tienen su propio rango. Los días de remo se mantienen iguales: 1.000 remadas.</p></section>
+  <section class="card"><h3>Cómo sube la carga</h3><ol class="obs"><li><b>Primero repeticiones, después peso.</b> Cada ejercicio tiene un rango (por ejemplo 8-12). Mantén el peso hasta lograr el máximo del rango en todas las series; entonces sube 1 a 2 kg y vuelve al mínimo.</li><li><b>La página lo calcula por ti.</b> Al abrir un ejercicio en la sesión verás el objetivo de hoy según lo que registraste la última vez, y el peso sugerido aparece en gris en la casilla de kilos.</li><li><b>Tope de tu equipo.</b> Tu set llega a ${num(state.cap.bar)} kg en la barra y ${num(state.cap.db)} kg por mancuerna. Al llegar ahí, la página te pide más repeticiones y bajadas lentas en vez de más peso.</li><li><b>Descarga cada ${BW} semanas.</b> Una semana liviana permite recuperar articulaciones y partir el ciclo siguiente con más fuerza.</li></ol></section>
+  <section class="card"><h3>Cambio de ejercicios</h3><ol class="obs"><li><b>Sorprender al músculo no hace crecer más.</b> Lo que produce el aumento de masa es la sobrecarga progresiva: hacer un poco más de peso o repeticiones en los mismos ejercicios. Cambiarlos muy seguido impide medir si avanzas.</li><li><b>Variar con moderación sí ayuda</b> a trabajar el músculo desde otros ángulos, descansar las articulaciones y no aburrirse. Por eso en cada ciclo nuevo rotan solos los accesorios.</li><li><b>Los ejercicios principales se mantienen</b> entre ciclos, porque son los ejercicios donde más conviene seguir la carga en el tiempo.</li><li><b>Cambio por estancamiento.</b> Si pasas 3 sesiones sin avanzar en un ejercicio, la página te lo avisa y puedes cambiarlo con el botón "Cambiar variante". Ese cambio dura hasta el fin del ciclo.</li></ol></section>`;
   if(STANDALONE)h+=`<section class="card"><h3>Respaldo de tus registros</h3><p class="small muted">Tus series, mediciones y ajustes se guardan solo en este dispositivo. Descarga un respaldo cada cierto tiempo, o para pasar tus datos a otro teléfono.</p><div class="rowf"><button type="button" class="btn" data-act="bk-out">Descargar respaldo</button><label class="btn" style="display:inline-flex;align-items:center">Restaurar respaldo<input type="file" id="bk-in" accept="application/json,.json" data-f="bk-in" style="position:absolute;width:1px;height:1px;opacity:0"></label></div><p class="small" id="bk-msg" role="status"></p></section>`;
   return h;}
 
-function viewRut(){const w=weekOf(TODAY);let h=`<div class="rowf">${['A','B','C'].map(k=>`<button type="button" class="btn${rtab===k?' pri':''}" data-act="rt" data-r="${k}" aria-pressed="${rtab===k}">Rutina ${k}</button>`).join('')}</div><p><b>${rut()[rtab].foco}.</b> <span class="muted">Toca un ejercicio para ver la animación y las claves técnicas.</span></p>`;
-  for(let k=0;k<rut()[rtab].s.length;k++)h+=exCard(rtab,k,null,w);
-  return h+equipBox();}
+function viewRut(){const w=weekOf(TODAY);let h=`<div class="rowf">${['A','B','C'].map(k=>`<button type="button" class="btn${rtab===k?' pri':''}" data-act="rt" data-r="${k}" aria-pressed="${rtab===k}">${state.mode==='split'?SPLITN[k]:'Rutina '+k}</button>`).join('')}</div><p><b>${ROUT()[rtab].foco}.</b> <span class="muted">Toca un ejercicio para ver la animación y las claves técnicas.</span></p>`;
+  h+=exList(rtab,null,w);
+  return h+modeBox()+equipBox();}
 
 const METRICS=[['w','Peso','kg'],['fat','Grasa corporal','%'],['mus','Masa muscular','kg'],['visc','Grasa visceral',''],['whr','Cintura-cadera',''],['waist','Cintura','cm'],['bmr','Metabolismo basal','kcal']];
 const DASH=['','7 4','2 4','9 3 2 3','','7 4','2 4'];const hid=new Set();
@@ -583,8 +650,8 @@ const RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)'
 function paint(now,force){const els=document.querySelectorAll('svg.anim');if(!els.length)return;
   const ph=(now%3000)/3000,tri=ph<.42?ph/.42:ph<.5?1:ph<.92?1-(ph-.5)/.42:0,u=tri*tri*(3-2*tri);
   els.forEach(el=>{const ex=EX[el.dataset.a];if(!ex)return;
-    if(RM){if(force)el.innerHTML='<g opacity=".3">'+figure(ex.a[0],ex.a[1],0)+'</g>'+figure(ex.a[0],ex.a[1],1);}
-    else el.innerHTML=figure(ex.a[0],ex.a[1],u);});}
+    if(RM){if(force)el.innerHTML='<g opacity=".3">'+figure(ex.a[0],ex.a[1],0,ex.h)+'</g>'+figure(ex.a[0],ex.a[1],1,ex.h);}
+    else el.innerHTML=figure(ex.a[0],ex.a[1],u,ex.h);});}
 function loop(now){if(!RM)paint(now,false);requestAnimationFrame(loop);}
 
 /* ===== Temporizador de descanso ===== */
@@ -602,10 +669,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
   if(a==='tog'){open.has(b.dataset.k)?open.delete(b.dataset.k):open.add(b.dataset.k);render();}
   else if(a==='day'){sel=b.dataset.d;if(view()!=='hoy')location.hash='hoy';render();}
   else if(a==='rt'){rtab=b.dataset.r;render();}
-  else if(a==='swap'){const r=b.dataset.r,i=+b.dataset.i,bk=+b.dataset.b,o=avail(rut()[r].s[i][2]),c=chosen(r,i,bk);state.pick[pk(r,i)]={b:bk,id:o[(o.indexOf(c)+1)%o.length]};persist();render();}
+  else if(a==='swap'){const r=b.dataset.r,i=+b.dataset.i,bk=+b.dataset.b,o=avail(slotOf(r,i)),c=chosen(r,i,bk);state.pick[pkey(r,i)]={b:bk,id:o[(o.indexOf(c)+1)%o.length]};persist();render();}
   else if(a==='done'){const e=entry(sel,true),id=b.dataset.ex,j=+b.dataset.j,arr=e.ex[id]||(e.ex[id]=[]);while(arr.length<=j)arr.push({});
     arr[j].ok=!arr[j].ok;if(arr[j].ok){const ri=$('#r-'+id+'-'+j);if(ri&&!ri.value&&ri.placeholder&&/^\d+$/.test(ri.placeholder))arr[j].r=ri.placeholder;const ki=$('#kg-'+id+'-'+j);if(ki&&!ki.value&&ki.placeholder)arr[j].kg=ki.placeholder;startTimer(+b.dataset.rest);}
-    const t=e.type,w=weekOf(sel);if(rut()[t]){e.done=rut()[t].s.every((s,i)=>{const x=chosen(t,i,blockOf(w)),n=presc(w,s[1],EX[x]).sets,ss=e.ex[x]||[];return ss.slice(0,n).filter(q=>q&&q.ok).length>=n;});}
+    const t=e.type,w=weekOf(sel),RT=ROUT();if(RT[t]){e.done=RT[t].s.every((s,i)=>{const x=chosen(t,i,blockOf(w)),n=presc(w,s[1],EX[x]).sets,ss=e.ex[x]||[];return ss.slice(0,n).filter(q=>q&&q.ok).length>=n;});}
     persist();render();}
   else if(a==='finish'){const e=entry(sel,true);e.done=!e.done;if(e.type==='R'&&!e.row)e.row={s:1000};persist();render();}
   else if(a==='wk'){state.start=addDays(state.start,-7*(+b.dataset.n));persist();render();}
@@ -617,18 +684,21 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
   else if(a==='bk-out'){try{const u=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='plan-fuerza-remo-respaldo-'+TODAY+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);}catch(e){$('#bk-msg').textContent='No se pudo generar el respaldo.';}}
 });
 document.addEventListener('input',ev=>{const el=ev.target,f=el.dataset&&el.dataset.f;if(!f)return;
+  if(f==='kg'){const c=el.value.replace(/[^0-9.,]/g,'').replace(/[.,]/g,(m,o,s)=>s.search(/[.,]/)===o?',':'');if(c!==el.value)el.value=c;}
   if(f==='kg'||f==='r'){const e=entry(sel,true),id=el.dataset.ex,j=+el.dataset.j,arr=e.ex[id]||(e.ex[id]=[]);while(arr.length<=j)arr.push({});arr[j][f]=el.value;persist();}
   else if(f==='food'){state.food=state.food||{};state.food[el.dataset.k]=el.value;persist();}
   else if(f==='row-s'||f==='row-m'||f==='row-k'){const e=entry(sel,true);e.row=e.row||{s:1000};e.row[f.slice(4)]=el.value;persist();}
   else if(f==='prof'){state.prof=state.prof||{};state.prof[el.dataset.k]=el.value;persist();}
 });
 document.addEventListener('change',ev=>{const el=ev.target,f=el.dataset&&el.dataset.f;if(!f)return;
-  if(f==='prof'){render();}
+  if(f==='kg'){let v=el.value.replace(/[^0-9.,]/g,'').replace('.',',').replace(/,$/,'');if(v===','||kgv(v)<=0&&v!=='')v='';el.value=v;const e=entry(sel,true),id=el.dataset.ex,j=+el.dataset.j,arr=e.ex[id]||(e.ex[id]=[]);while(arr.length<=j)arr.push({});arr[j].kg=v;persist();}
+  else if(f==='prof'){render();}
   else if(f==='sched'){state.sched[+el.dataset.i]=el.value;persist();render();}
-  else if(f==='eq-db'){state.equip.db=el.checked;if(!el.checked)state.equip.bench=false;persist();render();}
-  else if(f==='mode'){state.mode=el.value==='split'?'split':'full';persist();render();}
-  else if(f==='eq-band'){state.equip.band=el.checked;persist();render();}
-  else if(f==='eq-bench'){state.equip.bench=el.checked;persist();render();}
+  else if(f==='eq-bench'){state.equip.bench=el.checked;if(!el.checked)state.equip.rack=false;persist();render();}
+  else if(f==='eq-rack'){state.equip.rack=el.checked;persist();render();}
+  else if(f==='cap'){const v=+String(el.value).replace(',','.');if(v>0){state.cap[el.dataset.k]=v;persist();}render();}
+  else if(f==='first'){state.first=['db','bar'].includes(el.value)?el.value:'auto';persist();render();}
+  else if(f==='mode'){state.mode=el.value==='split'?'split':'fb';open.clear();persist();render();}
   else if(f==='bk-in'){const file=el.files&&el.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{try{const r=JSON.parse(rd.result);if(!r||r.v!==1||!Array.isArray(r.sched))throw 0;state=merge(r);persist();render();$('#bk-msg').textContent='Respaldo restaurado.';}catch(e){$('#bk-msg').textContent='Ese archivo no es un respaldo válido de este plan.';}};rd.readAsText(file);}
 });
 document.addEventListener('submit',ev=>{if(ev.target.id!=='bform')return;ev.preventDefault();const g=id=>$('#'+id).value,d=g('b-d'),w=g('b-w');if(!d||!w)return;
